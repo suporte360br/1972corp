@@ -78,7 +78,7 @@
   // ---------- Documentos (só admin; link temporário de 5 minutos) ----------
   var dlg = document.createElement('dialog');
   dlg.className = 'galeria documentos';
-  dlg.innerHTML = '<div class="topo-galeria"><h2 id="docs-titulo"></h2><button class="fechar" type="button">Fechar</button></div><div id="docs-lista" style="padding:8px 16px 20px"></div>';
+  dlg.innerHTML = '<div class="topo-galeria"><h2 id="docs-titulo"></h2><button class="fechar" type="button">Fechar</button></div><div id="docs-lista" class="docs-lista-corpo"></div>';
   document.body.appendChild(dlg);
   dlg.addEventListener('click', async function (ev) {
     if (ev.target === dlg || ev.target.closest('.fechar')) { dlg.close(); return; }
@@ -90,7 +90,7 @@
   });
   function abrirDocs(e) {
     $('docs-titulo').textContent = 'Documentos – ' + e.nome;
-    $('docs-lista').innerHTML = '<ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">' + e.documentos.map(function (d) {
+    $('docs-lista').innerHTML = '<ul class="lista-docs">' + e.documentos.map(function (d) {
       return '<li><button class="botao botao-claro" type="button" data-arquivo="' + esc(d.arquivo) + '">📄 ' + esc(d.nome || d.arquivo.split('/').pop()) + '</button></li>';
     }).join('') + '</ul>';
     dlg.showModal();

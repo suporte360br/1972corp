@@ -42,7 +42,7 @@ function csp(area) {
   return [
     "default-src 'self'",
     "script-src 'self'" + (area ? ' https://cdn.jsdelivr.net' : ''),
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self'",
     "img-src 'self' data:" + (area ? ' ' + SUPABASE : ''),
     "font-src 'self'",
     "connect-src 'self'" + (area ? ' ' + SUPABASE + ' wss://sodztpnfelmntvnbmzff.supabase.co' : ''),
@@ -281,7 +281,7 @@ paginas['index.html'] = pagina({
           <span class="sobretitulo">Como atuamos</span>
           <h2 id="como-titulo">Gestão com método</h2>
         </div>
-        <div class="grade grade-3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <div class="grade grade-3 grade-auto-220">
           <div class="item"><h3>1. Diagnóstico</h3><p>Levantamento de empresas, imóveis, contratos, dívidas e resultados.</p></div>
           <div class="item"><h3>2. Estrutura</h3><p>Organização societária, tributária e documental, com assessoria especializada.</p></div>
           <div class="item"><h3>3. Gestão</h3><p>Acompanhamento das empresas e do patrimônio, com controles e metas.</p></div>
@@ -300,12 +300,12 @@ paginas['index.html'] = pagina({
         <div class="grade grade-3">
       ${ordenadas.slice(0, 3).map(cartaoMateria).join('\n      ')}
         </div>
-        <p style="margin-top:28px"><a class="botao botao-contorno" href="/blog/">Ver todas as matérias</a></p>
+        <p class="mt-28"><a class="botao botao-contorno" href="/blog/">Ver todas as matérias</a></p>
       </div>
     </section>
 
     <section class="secao secao-alt faq" aria-labelledby="faq-titulo">
-      <div class="container" style="max-width:820px">
+      <div class="container larg-820">
         <div class="secao-cabeca">
           <span class="sobretitulo">Dúvidas frequentes</span>
           <h2 id="faq-titulo">Perguntas frequentes</h2>
@@ -370,7 +370,7 @@ paginas['imoveis/index.html'] = redirecionar('/');
       </div>
     </section>
     <section class="secao">
-      <div class="container grade grade-2" style="align-items:start">
+      <div class="container grade grade-2 itens-inicio">
         <div>
           <h2>Em uma frase</h2>
           <p>A <strong>holding empresarial</strong> é a empresa que fica no topo do grupo: é sócia das empresas operacionais, pode ser dona das marcas e dos imóveis, e concentra as decisões estratégicas e a alocação de capital.</p>
@@ -406,12 +406,12 @@ paginas['imoveis/index.html'] = redirecionar('/');
           <h2 id="guia-titulo">Aprofunde cada assunto</h2>
         </div>
         <div class="grade grade-3">
-          ${grupo.map(([slug, tema, titulo]) => '<a class="cartao" style="text-decoration:none" href="/blog/' + slug + '/"><div class="corpo"><span class="tag">' + esc(tema) + '</span><h3>' + esc(titulo) + '</h3></div></a>').join('\n          ')}
+          ${grupo.map(([slug, tema, titulo]) => '<a class="cartao sem-sublinhado" href="/blog/' + slug + '/"><div class="corpo"><span class="tag">' + esc(tema) + '</span><h3>' + esc(titulo) + '</h3></div></a>').join('\n          ')}
         </div>
       </div>
     </section>
     <section class="secao faq" aria-labelledby="faq-holding">
-      <div class="container" style="max-width:820px">
+      <div class="container larg-820">
         <div class="secao-cabeca"><h2 id="faq-holding">Perguntas frequentes</h2></div>
         ${FAQ_HOLDING.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('\n        ')}
       </div>
@@ -447,14 +447,14 @@ paginas['imoveis/index.html'] = redirecionar('/');
       </div>
     </section>
     <section class="secao">
-      <div class="container grade grade-2" style="align-items:center">
+      <div class="container grade grade-2 itens-centro">
         <div>
           <h2>Quem somos</h2>
           <p>A 1972corp é uma <strong>holding empresarial</strong> com sede em São Paulo. Reúne participações societárias e o patrimônio imobiliário do grupo em uma estrutura única, com gestão profissional. A marca é registrada no Instituto Nacional da Propriedade Industrial (INPI).</p>
           <p>Nosso papel é dar direção ao conjunto: definir prioridades, acompanhar resultados, cuidar dos imóveis e manter a estrutura societária e tributária em ordem.</p>
           <a class="botao botao-primario" href="/contato/">Fale com a gente</a>
         </div>
-        <div style="border-radius:var(--raio);border:1px solid var(--linha);overflow:hidden">${foto('casa-card', 'Casa moderna com fachada de vidro e jardim iluminado ao entardecer (imagem ilustrativa)', 1200, 800, { sizes: '(max-width: 760px) 100vw, 560px' })}</div>
+        <div class="moldura">${foto('casa-card', 'Casa moderna com fachada de vidro e jardim iluminado ao entardecer (imagem ilustrativa)', 1200, 800, { sizes: '(max-width: 760px) 100vw, 560px' })}</div>
       </div>
     </section>
     <section class="secao secao-alt">
@@ -574,17 +574,17 @@ for (const m of ordenadas) {
     <article class="artigo">
       ${t.html}
       <span class="tag">${esc(m.tema)}</span>
-      <h1 style="margin-top:12px">${esc(m.titulo)}</h1>
+      <h1 class="mt-12">${esc(m.titulo)}</h1>
       <p class="meta">Publicado em <time datetime="${m.data}">${dataBR(m.data)}</time>${m.revisado && m.revisado !== m.data ? ` · Revisado em <time datetime="${m.revisado}">${dataBR(m.revisado)}</time>` : ''} · por ${NOME}</p>
-      ${m.imagem ? `<div class="capa" style="overflow:hidden">${foto(m.imagem.replace('.jpg', ''), m.imagemAlt, 1200, 800, { sizes: '(max-width: 780px) 100vw, 740px', attrs: 'fetchpriority="high"' })}</div>` : ''}
+      ${m.imagem ? `<div class="capa sem-transbordo">${foto(m.imagem.replace('.jpg', ''), m.imagemAlt, 1200, 800, { sizes: '(max-width: 780px) 100vw, 740px', attrs: 'fetchpriority="high"' })}</div>` : ''}
       ${m.corpo.trim()}
       ${(m.fontes || []).length ? `<section class="fontes" aria-labelledby="fontes-titulo">
         <h2 id="fontes-titulo">Fontes</h2>
         <ul>${m.fontes.map(f => `<li>${f.url ? `<a href="${f.url}" rel="noopener" target="_blank">${esc(f.nome)}</a>` : esc(f.nome)}</li>`).join('')}</ul>
       </section>` : ''}
       <section class="leia-tambem" aria-labelledby="leia-tambem">
-        <h2 id="leia-tambem" style="margin-top:0">Leia também</h2>
-        <div class="grade grade-3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <h2 id="leia-tambem" class="mt-0">Leia também</h2>
+        <div class="grade grade-3 grade-auto-200">
       ${relacionadas.map(cartaoMateria).join('\n      ')}
         </div>
       </section>
@@ -636,22 +636,22 @@ paginas['area/index.html'] = pagina({
       </div>
     </section>
     <section class="secao">
-      <div class="container" style="max-width:560px" id="area-login">
+      <div class="container larg-560" id="area-login">
         <form class="formulario" id="form-celular">
           <label>Celular com DDD<input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
           <button class="botao botao-primario" type="submit">Receber código por SMS</button>
           <small>Enviaremos um código de 6 dígitos para o celular cadastrado.</small>
         </form>
-        <form class="formulario oculto" id="form-codigo" style="margin-top:16px">
+        <form class="formulario oculto mt-16" id="form-codigo">
           <label>Código recebido por SMS<input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
           <button class="botao botao-primario" type="submit">Entrar</button>
           <button class="botao botao-contorno" type="button" id="trocar-celular">Usar outro celular</button>
         </form>
-        <p id="area-msg" role="status" aria-live="polite" style="margin-top:16px"></p>
+        <p id="area-msg" class="mt-16" role="status" aria-live="polite"></p>
       </div>
       <div class="container oculto" id="area-painel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px">
-          <p style="margin:0">Olá, <strong id="area-nome"></strong>.</p>
+        <div class="area-topo">
+          <p class="m-0">Olá, <strong id="area-nome"></strong>.</p>
           <button class="botao botao-contorno" type="button" id="sair">Sair</button>
         </div>
         <div class="grade grade-2" id="area-empresas"></div>
@@ -669,10 +669,10 @@ paginas['404.html'] = pagina({
   semIndex: true,
   conteudo: `
     <section class="secao">
-      <div class="container" style="max-width:640px;text-align:center">
+      <div class="container larg-640 centro-texto">
         <h1>Página não encontrada</h1>
         <p>O endereço pode ter mudado. Que tal começar por aqui?</p>
-        <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+        <p class="acoes-centro">
           <a class="botao botao-primario" href="/">Página inicial</a>
           <a class="botao botao-contorno" href="/sobre/">Sobre a 1972corp</a>
           <a class="botao botao-contorno" href="/blog/">Blog</a>
@@ -683,7 +683,7 @@ paginas['404.html'] = pagina({
 
 // Redirecionamentos dos endereços do site antigo da UOL
 function redirecionar(destino) {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
 }
 paginas['privacy/index.html'] = redirecionar('/privacidade/');
 paginas['legal-notice/index.html'] = redirecionar('/privacidade/');
