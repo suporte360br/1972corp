@@ -51,7 +51,7 @@
     var marcas = (e.inpi || []).map(function (m) {
       return '<div class="marca-inpi"><h4>' + esc(m.apresentacao || e.marca || 'Marca') + '</h4><table class="ficha">' +
         linha('Processo INPI', esc(m.processo)) + linha('Classe', esc(m.classe)) + linha('Especificação', esc(m.especificacao)) +
-        linha('Depósito', esc(dataBR(m.deposito))) + linha('Situação', esc(m.situacao)) + linha('Próximo prazo', esc(m.proximo_prazo)) +
+        linha('Depósito', esc(dataBR(m.deposito))) + (m.concessao ? linha('Concessão', esc(dataBR(m.concessao))) : '') + (m.vigencia ? linha('Vigente até', esc(dataBR(m.vigencia))) : '') + linha('Situação', esc(m.situacao)) + linha('Próximo prazo', esc(m.proximo_prazo)) +
         '</table></div>';
     }).join('') || '<p class="sem-fotos">Nenhuma marca cadastrada.</p>';
 
