@@ -36,12 +36,15 @@ const MENU = [
   ['/area/', 'Área restrita'],
 ];
 
-// Política de segurança de conteúdo (CSP). A área restrita também fala com o Supabase e carrega o supabase-js do jsDelivr.
+// Política de segurança de conteúdo (CSP). A área restrita também fala com o Supabase e carrega o supabase-js do jsDelivr (só o arquivo exato).
 const SUPABASE = 'https://sodztpnfelmntvnbmzff.supabase.co';
+// supabase-js: a CSP libera só este arquivo (não o jsDelivr inteiro). Ao atualizar a versão, troque aqui e o SRI abaixo.
+const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';
+const SUPABASE_JS_SRI = 'sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O';
 function csp(area) {
   return [
     "default-src 'self'",
-    "script-src 'self'" + (area ? ' https://cdn.jsdelivr.net' : ''),
+    "script-src 'self'" + (area ? ' ' + SUPABASE_JS : ''),
     "style-src 'self'",
     "img-src 'self' data:" + (area ? ' ' + SUPABASE : ''),
     "font-src 'self'",
@@ -657,7 +660,7 @@ paginas['area/index.html'] = pagina({
         <div class="grade grade-2" id="area-empresas"></div>
       </div>
     </section>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+    <script src="${SUPABASE_JS}" integrity="${SUPABASE_JS_SRI}" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
     <script src="/assets/js/area.js?v=${hash('assets/js/area.js')}" defer></script>`
 });
 
