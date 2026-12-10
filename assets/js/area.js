@@ -117,17 +117,33 @@
     aviso('');
   }
 
+
+  // CAPTCHA (Turnstile): só age se o widget estiver na página
+  function captcha() {
+    if (!document.querySelector('.cf-turnstile')) return { ok: true };
+    var t = window.turnstile && window.turnstile.getResponse();
+    return t ? { ok: true, token: t } : { ok: false };
+  }
+  function captchaReset() { if (document.querySelector('.cf-turnstile') && window.turnstile) window.turnstile.reset(); }
+
   formCel.addEventListener('submit', async function (ev) {
     ev.preventDefault();
     celular = normalizar(formCel.celular.value);
     if (!celular) { aviso('Informe o celular com DDD.', true); return; }
+    var cap = captcha();
+    if (!cap.ok) { aviso('Marque a verificação "não sou um robô" antes de pedir o código.', true); return; }
     aviso('Enviando código…');
-    var r = await sb.auth.signInWithOtp({ phone: '+' + celular, options: { shouldCreateUser: false } });
-    if (r.error) { aviso('Não foi possível enviar o código. Confira se o celular está cadastrado.', true); return; }
+    var opcoes = { shouldCreateUser: false };
+    if (cap.token) opcoes.captchaToken = cap.token;
+    var r = await sb.auth.signInWithOtp({ phone: '+' + celular, options: opcoes });
+    captchaReset();
+    // Mesma resposta para celular cadastrado ou não, para não revelar quem tem acesso.
+    if (r.error && /captcha/i.test(r.error.message || '')) { aviso('A verificação "não sou um robô" falhou. Tente de novo.', true); return; }
+    if (r.error && r.error.status === 429) { aviso('Muitas tentativas. Aguarde alguns minutos e tente de novo.', true); return; }
     formCel.classList.add('oculto');
     formCod.classList.remove('oculto');
     formCod.codigo.focus();
-    aviso('Código enviado por SMS. Ele vale por 5 minutos.');
+    aviso('Se este celular tiver acesso, você receberá um código por SMS, válido por 5 minutos.');
   });
 
   formCod.addEventListener('submit', async function (ev) {

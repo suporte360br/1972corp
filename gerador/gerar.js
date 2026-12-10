@@ -39,12 +39,20 @@ const MENU = [
 // Política de segurança de conteúdo (CSP). A área restrita também fala com o Supabase e carrega o supabase-js do jsDelivr (só o arquivo exato).
 const SUPABASE = 'https://sodztpnfelmntvnbmzff.supabase.co';
 // supabase-js: a CSP libera só este arquivo (não o jsDelivr inteiro). Ao atualizar a versão, troque aqui e o SRI abaixo.
-const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';
-const SUPABASE_JS_SRI = 'sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O';
+const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+
+// CAPTCHA do login (Cloudflare Turnstile). Chave pública do site; vazia = CAPTCHA desligado.
+// Ao preencher, ligar também o CAPTCHA no Supabase (Auth > Attack Protection) com a chave secreta.
+const TURNSTILE_SITEKEY = '';
+const TURNSTILE = 'https://challenges.cloudflare.com';
+const CAPTCHA_HTML = TURNSTILE_SITEKEY ? `<div class="cf-turnstile" data-sitekey="${TURNSTILE_SITEKEY}" data-language="pt-br" data-size="flexible"></div>` : '';
+const CAPTCHA_JS = TURNSTILE_SITEKEY ? `<script src="${TURNSTILE}/turnstile/v0/api.js" async defer></script>` : '';
+const SUPABASE_JS_SRI = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
 function csp(area) {
   return [
     "default-src 'self'",
-    "script-src 'self'" + (area ? ' ' + SUPABASE_JS : ''),
+    "script-src 'self'" + (area ? ' ' + SUPABASE_JS : '') + (area && TURNSTILE_SITEKEY ? ' ' + TURNSTILE : ''),
+    area && TURNSTILE_SITEKEY ? 'frame-src ' + TURNSTILE : '',
     "style-src 'self'",
     "img-src 'self' data:" + (area ? ' ' + SUPABASE : ''),
     "font-src 'self'",
@@ -53,7 +61,7 @@ function csp(area) {
     "base-uri 'self'",
     "form-action 'self'",
     'upgrade-insecure-requests'
-  ].join('; ');
+  ].filter(Boolean).join('; ');
 }
 
 function pagina({ caminho, titulo, descricao, conteudo, imagem = 'og.jpg', tipo = 'website', jsonld = [], semIndex = false, preload = '', area = false }) {
@@ -642,6 +650,7 @@ paginas['area/index.html'] = pagina({
       <div class="container larg-560" id="area-login">
         <form class="formulario" id="form-celular">
           <label>Celular com DDD<input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
+          ${CAPTCHA_HTML}
           <button class="botao botao-primario" type="submit">Receber código por SMS</button>
           <small>Enviaremos um código de 6 dígitos para o celular cadastrado.</small>
         </form>
@@ -660,6 +669,7 @@ paginas['area/index.html'] = pagina({
         <div class="grade grade-2" id="area-empresas"></div>
       </div>
     </section>
+    ${CAPTCHA_JS}
     <script src="${SUPABASE_JS}" integrity="${SUPABASE_JS_SRI}" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
     <script src="/assets/js/area.js?v=${hash('assets/js/area.js')}" defer></script>`
 });
