@@ -11,7 +11,8 @@ exports.materias = [
     descricao: "O que é holding imobiliária, diferença para a holding patrimonial, tributação de aluguéis e vendas, ITBI e o que muda com o IBS e a CBS.",
     tema: "Holding",
     data: "2026-11-26",
-    fontes: [{"nome":"Código Tributário Nacional, art. 37 (ITBI na integralização)","url":"https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm"},{"nome":"Lei Complementar 214/2025 (IBS e CBS), arts. 260 e 261","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"}],
+    revisado: "2026-12-22",
+    fontes: [{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"},{"nome":"Código Tributário Nacional, art. 37 (atividade preponderante)","url":"https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm"},{"nome":"Lei Complementar 214/2025 (IBS e CBS), arts. 260 e 261","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"}],
     corpo: `
 <p>A <strong>holding imobiliária</strong> é uma empresa cuja atividade principal é <strong>comprar, vender, alugar ou administrar imóveis próprios</strong>. Ela é muito usada por quem tem vários imóveis e quer tratá-los como um negócio, com contabilidade, contratos e decisões centralizadas.</p>
 
@@ -30,7 +31,8 @@ exports.materias = [
 <p>A Lei Complementar 214/2025 reduz as alíquotas de IBS e CBS em <strong>50%</strong> nas operações com bens imóveis e em <strong>70%</strong> na locação, na cessão onerosa e no arrendamento (art. 261). Na locação residencial existe ainda um <strong>redutor social</strong> por imóvel, abatido da base de cálculo a cada mês (art. 260). A transição para os novos tributos acontece ao longo dos próximos anos.</p>
 
 <h2>ITBI na hora de colocar os imóveis na holding</h2>
-<p>A imunidade do ITBI na integralização de capital <strong>não vale</strong> quando a atividade preponderante da empresa é compra, venda ou locação de imóveis. O Código Tributário Nacional considera preponderante a atividade que gera mais de 50% da receita operacional (art. 37). Numa holding imobiliária, isso quase sempre acontece: o ITBI deve entrar no custo do projeto.</p>
+<p>Em outubro de 2026, o STF decidiu (Tema 1.348) que a imunidade do ITBI na integralização de capital vale <strong>mesmo quando a empresa vive de compra, venda ou locação de imóveis</strong>. Antes, muitos municípios cobravam o imposto das holdings imobiliárias com base na atividade preponderante (Código Tributário Nacional, art. 37).</p>
+<p>Há limites: a imunidade cobre só o valor do imóvel que virou capital social, e o que passar disso pode ser tributado (Tema 796). O município também pode cobrar se demonstrar simulação ou fraude. Na compra comum de um imóvel pela holding, o ITBI continua devido.</p>
 
 <h2>Quando faz sentido</h2>
 <ul>
@@ -307,7 +309,8 @@ exports.materias = [
     descricao: "Compare holding pura, holding mista e holding patrimonial: o que cada uma faz, como é tributada e qual combina com o seu grupo de empresas.",
     tema: "Holding",
     data: "2026-11-11",
-    fontes: [{"nome":"Lei 6.404/1976 (Lei das S.A.), art. 2º, § 3º","url":"https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"},{"nome":"Código Civil (Lei 10.406/2002)","url":"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"}],
+    revisado: "2026-12-22",
+    fontes: [{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"},{"nome":"Lei 6.404/1976 (Lei das S.A.), art. 2º, § 3º","url":"https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"},{"nome":"Código Civil (Lei 10.406/2002)","url":"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"}],
     corpo: `
 <p>"Holding" é um nome genérico. Na prática, o tipo de holding depende do que ela faz além de deter participações, e isso muda o objeto social, a tributação e até o custo de transferir bens para ela.</p>
 
@@ -323,7 +326,7 @@ exports.materias = [
 <ul>
 <li><strong>Objeto social coerente:</strong> o contrato precisa descrever o que a holding realmente faz. Receitas que não batem com o objeto geram problemas fiscais.</li>
 <li><strong>Tributação muda conforme a receita:</strong> dividendos recebidos de controladas e receitas operacionais (serviços, aluguéis, royalties) seguem regras diferentes. A <a href="/blog/lucros-e-dividendos-na-holding/">tributação de lucros e dividendos</a> também mudou a partir de 2026.</li>
-<li><strong>ITBI na integralização de imóveis:</strong> se a atividade preponderante for compra, venda ou locação de imóveis, a imunidade costuma não se aplicar.</li>
+<li><strong>ITBI na integralização de imóveis:</strong> desde a decisão do STF de outubro de 2026 (Tema 1.348), a imunidade vale mesmo para empresa com atividade imobiliária, até o valor do capital integralizado e sem simulação ou fraude.</li>
 <li><strong>Contratos entre empresas do grupo:</strong> serviços, licenças de marca e aluguéis entre holding e controladas precisam de contrato escrito e preço compatível com o de mercado.</li>
 </ul>
 
@@ -405,12 +408,12 @@ exports.materias = [
   {
     slug: "holding-patrimonial-imoveis",
     tituloSEO: "Holding patrimonial para imóveis: quando vale a pena",
-    fontes: [{"nome":"Constituição Federal, art. 156, § 2º, I (ITBI)","url":"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},{"nome":"Emenda Constitucional 132/2023 (reforma tributária)","url":"https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"},{"nome":"STF, Tema 796 de repercussão geral (RE 796.376)"}],
+    fontes: [{"nome":"Constituição Federal, art. 156, § 2º, I (ITBI)","url":"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},{"nome":"Emenda Constitucional 132/2023 (reforma tributária)","url":"https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"},{"nome":"STF, Tema 796 de repercussão geral (RE 796.376)"},{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"}],
     titulo: "Holding patrimonial: o que é e quando vale a pena para quem tem imóveis",
     descricao: "Entenda como funciona uma holding patrimonial, quais as vantagens para proprietários de imóveis, os custos envolvidos e os cuidados antes de abrir uma.",
     tema: "Patrimônio",
     data: "2026-10-20",
-    revisado: "2026-11-01",
+    revisado: "2026-12-22",
     imagem: "holding.jpg",
     imagemAlt: "Esquema de holding patrimonial reunindo casas, apartamento, lotes, fazenda, carro e quotas de empresa",
     corpo: `
@@ -437,7 +440,7 @@ exports.materias = [
 
 <h2 id="custos">Custos e pontos de atenção</h2>
 <ul>
-<li><strong>ITBI na transferência:</strong> a Constituição prevê imunidade do ITBI quando o imóvel é usado para integralizar capital, mas há exceções, como empresas cuja atividade principal é a compra, venda ou locação de imóveis. O STF também decidiu que a imunidade vale apenas até o valor do capital integralizado (Tema 796). Cada prefeitura tem sua prática.</li>
+<li><strong>ITBI na transferência:</strong> não há ITBI quando o imóvel é usado para integralizar capital, até o valor do capital integralizado (STF, Tema 796). Em outubro de 2026, o STF decidiu que isso vale mesmo para empresas cuja atividade principal é a compra, venda ou locação de imóveis (Tema 1.348). O município ainda pode cobrar sobre o valor excedente ou se demonstrar simulação ou fraude.</li>
 <li><strong>ITCMD na doação das quotas:</strong> a doação continua tributada pelo estado. Com a reforma tributária, as alíquotas do ITCMD passaram a ser obrigatoriamente progressivas, o que tende a aumentar o custo para patrimônios maiores.</li>
 <li><strong>Custo fixo:</strong> contador, taxas, obrigações acessórias e eventuais certidões. Para poucos imóveis com aluguel baixo, esse custo pode anular a economia.</li>
 <li><strong>Valor de transferência:</strong> integralizar pelo valor declarado no IR ou pelo valor de mercado traz efeitos diferentes no ganho de capital futuro.</li>
