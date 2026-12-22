@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { materias, removidas = [] } = require('./conteudo');
+const { materias, removidas = [], pilar } = require('./conteudo');
 
 const RAIZ = path.join(__dirname, '..');
 const SITE = 'https://1972corp.com.br';
@@ -18,6 +18,16 @@ const V_JS = hash('assets/js/main.js');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dataBR = d => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const ordenadas = [...materias].sort((a, b) => b.data.localeCompare(a.data));
+
+const htmlFontes = fontes => `<section class="fontes" aria-labelledby="fontes-titulo">
+        <h2 id="fontes-titulo">Fontes</h2>
+        <ul>${fontes.map(f => `<li>${f.url ? `<a href="${f.url}" rel="noopener" target="_blank">${esc(f.nome)}</a>` : esc(f.nome)}</li>`).join('')}</ul>
+      </section>`;
+const ldFaq = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const htmlFaq = faq => `<section class="faq" aria-labelledby="faq-materia">
+        <h2 id="faq-materia">Perguntas frequentes</h2>
+        ${faq.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('\n        ')}
+      </section>`;
 
 const icones = {
   chave: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/></svg>',
@@ -349,6 +359,8 @@ paginas['imoveis/index.html'] = redirecionar('/');
     ['Qual a diferença entre holding pura e mista?', 'A holding pura só detém participações e recebe lucros das controladas. A mista também exerce atividade própria, como prestar serviços de gestão, licenciar marcas ou alugar imóveis.'],
     ['Holding paga imposto sobre dividendos?', 'Dividendos recebidos de controladas, de empresa para empresa, não são o alvo da retenção criada em 2026. Já a distribuição a pessoas físicas acima de R$ 50 mil por mês, pela mesma empresa, tem retenção de 10% (Lei 15.270/2025).'],
     ['Imóveis podem ficar na holding empresarial?', 'Sim, mas muitos grupos preferem uma holding imobiliária ou patrimonial separada, controlada pela holding principal, para isolar riscos e organizar a tributação dos aluguéis.'],
+    ['Holding paga ITBI ao receber imóveis dos sócios?', 'Na integralização de capital, não, até o valor do capital integralizado. Em outubro de 2026, o STF decidiu (Tema 1.348) que essa imunidade vale mesmo para empresas com atividade imobiliária, salvo simulação ou fraude.'],
+    ['Holding protege o patrimônio de dívidas?', 'Ela separa os riscos de cada negócio, mas não serve para fugir de dívidas. Em caso de confusão patrimonial ou desvio de finalidade, a Justiça pode desconsiderar a empresa (Código Civil, art. 50).'],
   ];
   const grupo = [
     ['o-que-e-holding-empresarial', 'Fundamentos', 'O que é holding empresarial e quando faz sentido'],
@@ -357,13 +369,13 @@ paginas['imoveis/index.html'] = redirecionar('/');
     ['registro-de-marca-no-inpi', 'Marcas', 'Registro de marca no INPI: etapas, prazos e renovação'],
     ['holding-imobiliaria', 'Imóveis', 'Holding imobiliária: como funciona e como é tributada'],
     ['holding-patrimonial-imoveis', 'Imóveis', 'Holding patrimonial para imóveis'],
-    ['holding-e-incorporacao-imobiliaria', 'Imóveis', 'Holding e incorporação imobiliária: SPE e RET'],
+    ['holding-e-incorporacao-imobiliaria', 'Imóveis', 'Holding de incorporação imobiliária: SPE e RET'],
     ['holding-imoveis-e-criptoativos', 'Investimentos', 'Holding para imóveis e criptoativos'],
   ].filter(([slug]) => materias.some(m => m.slug === slug));
   paginas['holding-empresarial/index.html'] = pagina({
     caminho: '/holding-empresarial/',
     titulo: 'Holding empresarial: guia completo',
-    descricao: 'Guia de holding empresarial: o que é, tipos (pura, mista, patrimonial, imobiliária), tributação de dividendos, marcas no INPI, imóveis e governança.',
+    descricao: 'Guia de holding empresarial: o que é, quando vale a pena, tipos, tributação em 2026 e 2027, ITBI após o STF, governança, custos e passo a passo.',
     jsonld: [t.ld, {
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: FAQ_HOLDING.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
@@ -408,6 +420,13 @@ paginas['imoveis/index.html'] = redirecionar('/');
             </tbody>
           </table></div>
         </div>
+      </div>
+    </section>
+    <section class="secao">
+      <div class="artigo">
+        <p class="meta">Revisado em <time datetime="${pilar.revisado}">${dataBR(pilar.revisado)}</time> · por ${NOME}</p>
+        ${pilar.corpo.trim()}
+        ${htmlFontes(pilar.fontes)}
       </div>
     </section>
     <section class="secao secao-alt" aria-labelledby="guia-titulo">
@@ -580,7 +599,7 @@ for (const m of ordenadas) {
       author: { '@type': 'Organization', name: NOME, url: SITE + '/' },
       publisher: { '@id': SITE + '/#organizacao' },
       articleSection: m.tema
-    }],
+    }, ...(m.faq ? [ldFaq(m.faq)] : [])],
     conteudo: `
     <article class="artigo">
       ${t.html}
@@ -589,10 +608,8 @@ for (const m of ordenadas) {
       <p class="meta">Publicado em <time datetime="${m.data}">${dataBR(m.data)}</time>${m.revisado && m.revisado !== m.data ? ` · Revisado em <time datetime="${m.revisado}">${dataBR(m.revisado)}</time>` : ''} · por ${NOME}</p>
       ${m.imagem ? `<div class="capa sem-transbordo">${foto(m.imagem.replace('.jpg', ''), m.imagemAlt, 1200, 800, { sizes: '(max-width: 780px) 100vw, 740px', attrs: 'fetchpriority="high"' })}</div>` : ''}
       ${m.corpo.trim()}
-      ${(m.fontes || []).length ? `<section class="fontes" aria-labelledby="fontes-titulo">
-        <h2 id="fontes-titulo">Fontes</h2>
-        <ul>${m.fontes.map(f => `<li>${f.url ? `<a href="${f.url}" rel="noopener" target="_blank">${esc(f.nome)}</a>` : esc(f.nome)}</li>`).join('')}</ul>
-      </section>` : ''}
+      ${m.faq ? htmlFaq(m.faq) : ''}
+      ${(m.fontes || []).length ? htmlFontes(m.fontes) : ''}
       <section class="leia-tambem" aria-labelledby="leia-tambem">
         <h2 id="leia-tambem" class="mt-0">Leia também</h2>
         <div class="grade grade-3 grade-auto-200">
