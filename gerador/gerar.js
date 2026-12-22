@@ -640,6 +640,10 @@ for (const m of ordenadas) {
       <p>Usamos os dados apenas para responder ao seu contato, enviar informações sobre imóveis que você solicitou e, se houver negociação, preparar a proposta e o contrato.</p>
       <h2>Compartilhamento</h2>
       <p>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. Eles podem ser compartilhados apenas quando necessário para a locação (por exemplo, com seguradora em caso de seguro-fiança) ou por obrigação legal.</p>
+      <h2>Entrega e segurança do site</h2>
+      <p>O site é entregue pela Cloudflare, empresa que protege as páginas contra ataques e acelera o carregamento. Para isso, ela recebe dados técnicos de quem visita, como endereço IP, tipo de navegador e página acessada, e pode processá-los fora do Brasil.</p>
+      <h2>Área restrita</h2>
+      <p>A área restrita é só para pessoas autorizadas. Nela, guardamos nome, número de celular e data do último acesso, usados apenas para confirmar a identidade e controlar o acesso. Os dados ficam no Supabase, serviço de banco de dados que contratamos, e o celular é repassado ao serviço de SMS que entrega o código de entrada. A tela de entrada também usa uma verificação contra robôs da Cloudflare. Para manter a sessão aberta, o navegador guarda um registro de acesso no seu aparelho, apagado quando você sai.</p>
       <h2>Seus direitos</h2>
       <p>Você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, escrevendo para <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
       <h2>Fontes tipográficas</h2>
