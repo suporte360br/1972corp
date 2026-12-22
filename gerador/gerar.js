@@ -642,8 +642,8 @@ for (const m of ordenadas) {
       <p>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. Eles podem ser compartilhados apenas quando necessário para a locação (por exemplo, com seguradora em caso de seguro-fiança) ou por obrigação legal.</p>
       <h2>Seus direitos</h2>
       <p>Você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, escrevendo para <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-      <h2>Fontes externas</h2>
-      <p>As fontes tipográficas do site são carregadas do Google Fonts, que pode registrar o endereço IP do visitante conforme a política do Google.</p>
+      <h2>Fontes tipográficas</h2>
+      <p>As fontes tipográficas ficam hospedadas no próprio site. Nenhum dado seu é enviado ao Google para carregá-las.</p>
     </article>`
   });
 }
