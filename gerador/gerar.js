@@ -3,13 +3,13 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { materias, removidas = [], pilar } = require('./conteudo');
+const { materias, removidas, unidas = [], pilar } = require('./conteudo');
 
 const RAIZ = path.join(__dirname, '..');
 const SITE = 'https://1972corp.com.br';
 const NOME = '1972corp';
 const EMAIL = 'contato@1972corp.com.br';
-const HOJE = new Date().toISOString().slice(0, 10);
+const HOJE = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); // data de Brasília, AAAA-MM-DD
 
 const hash = f => crypto.createHash('md5').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex').slice(0, 8);
 const V_CSS = hash('assets/css/style.css');
@@ -363,7 +363,6 @@ paginas['imoveis/index.html'] = redirecionar('/');
     ['Holding protege o patrimônio de dívidas?', 'Ela separa os riscos de cada negócio, mas não serve para fugir de dívidas. Em caso de confusão patrimonial ou desvio de finalidade, a Justiça pode desconsiderar a empresa (Código Civil, art. 50).'],
   ];
   const grupo = [
-    ['o-que-e-holding-empresarial', 'Fundamentos', 'O que é holding empresarial e quando faz sentido'],
     ['holding-pura-mista-patrimonial', 'Estrutura', 'Holding pura, mista ou patrimonial: qual escolher'],
     ['lucros-e-dividendos-na-holding', 'Tributação', 'Dividendos na holding: o que muda em 2026'],
     ['registro-de-marca-no-inpi', 'Marcas', 'Registro de marca no INPI: etapas, prazos e renovação'],
@@ -374,13 +373,13 @@ paginas['imoveis/index.html'] = redirecionar('/');
   ].filter(([slug]) => materias.some(m => m.slug === slug));
   paginas['holding-empresarial/index.html'] = pagina({
     caminho: '/holding-empresarial/',
-    titulo: 'Holding empresarial: guia completo',
+    titulo: 'Holding empresarial: o que é e quando vale a pena',
     descricao: 'Guia de holding empresarial: o que é, quando vale a pena, tipos, tributação em 2026 e 2027, ITBI após o STF, governança, custos e passo a passo.',
     jsonld: [t.ld, {
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: FAQ_HOLDING.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
     }, {
-      '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Holding empresarial: guia completo', url: SITE + '/holding-empresarial/',
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Holding empresarial: o que é, como funciona e quando vale a pena', url: SITE + '/holding-empresarial/',
       inLanguage: 'pt-BR', publisher: { '@id': SITE + '/#organizacao' },
       hasPart: grupo.map(([slug, , titulo]) => ({ '@type': 'BlogPosting', headline: titulo, url: SITE + '/blog/' + slug + '/' }))
     }],
@@ -388,7 +387,7 @@ paginas['imoveis/index.html'] = redirecionar('/');
     <section class="cabecalho-pagina">
       <div class="container">
         ${t.html}
-        <h1>Holding empresarial: guia completo</h1>
+        <h1>Holding empresarial: o que é, como funciona e quando vale a pena</h1>
         <p>Como uma holding organiza empresas, marcas e imóveis de um grupo, e o que considerar em estrutura, tributação e governança.</p>
       </div>
     </section>
@@ -632,7 +631,7 @@ for (const m of ordenadas) {
     <article class="artigo">
       ${t.html}
       <h1>Política de privacidade</h1>
-      <p class="meta">Atualizada em ${dataBR(HOJE)}</p>
+      <p class="meta">Atualizada em ${dataBR('2026-12-22')}</p>
       <p>Esta política explica como a 1972corp trata os dados pessoais de quem visita o site 1972corp.com.br, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
       <h2>Quais dados coletamos</h2>
       <p>O site não usa cookies de rastreamento nem ferramentas de publicidade. O formulário de contato não grava dados em servidor: ele apenas abre o seu programa de e-mail com a mensagem pronta. Recebemos somente o que você decidir enviar por e-mail (nome, e-mail, telefone e mensagem).</p>
@@ -716,12 +715,14 @@ paginas['404.html'] = pagina({
 });
 
 // Redirecionamentos dos endereços do site antigo da UOL
-function redirecionar(destino) {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
+function redirecionar(destino, noindex = true) {
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}">${noindex ? '<meta name="robots" content="noindex">' : ''}<meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
 }
 paginas['privacy/index.html'] = redirecionar('/privacidade/');
 paginas['legal-notice/index.html'] = redirecionar('/privacidade/');
 for (const sl of removidas) paginas[`blog/${sl}/index.html`] = redirecionar('/blog/');
+// Sem noindex: o Google deve ler como mudança de endereço e passar os sinais para o destino
+for (const [sl, destino] of Object.entries(unidas)) paginas[`blog/${sl}/index.html`] = redirecionar(destino, false);
 
 // ---------- Gravação ----------
 for (const [arq, html] of Object.entries(paginas)) {

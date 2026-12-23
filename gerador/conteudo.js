@@ -2,45 +2,135 @@
 // Depois de editar, rode: node gerador/imagens.js <sharp> (capas) e node gerador/gerar.js
 // Matérias de locação removidas em 11/11/2026 (redirecionam para /blog/): garantias-de-aluguel, vistoria-de-imovel-alugado, reajuste-de-aluguel, como-alugar-galpao, renovacao-de-aluguel-comercial.
 exports.removidas = ["garantias-de-aluguel","vistoria-de-imovel-alugado","reajuste-de-aluguel","como-alugar-galpao","renovacao-de-aluguel-comercial"];
+// Matéria unida ao guia em 22/12/2026 (disputavam a mesma busca): redireciona para o endereço indicado.
+exports.unidas = { "o-que-e-holding-empresarial": "/holding-empresarial/" };
 
 exports.materias = [
   {
     slug: "holding-imobiliaria",
     titulo: "Holding imobiliária: como funciona e como é tributada",
     tituloCurto: "Holding imobiliária",
-    descricao: "O que é holding imobiliária, diferença para a holding patrimonial, tributação de aluguéis e vendas, ITBI e o que muda com o IBS e a CBS.",
+    descricao: "Holding imobiliária: quanto paga de imposto no aluguel e na venda, exemplo em números, ITBI após o STF, IBS e CBS em 2027 e como montar.",
     tema: "Holding",
     data: "2026-11-26",
     revisado: "2026-12-22",
-    fontes: [{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"},{"nome":"Código Tributário Nacional, art. 37 (atividade preponderante)","url":"https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm"},{"nome":"Lei Complementar 214/2025 (IBS e CBS), arts. 260 e 261","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"}],
+    fontes: [{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"},{"nome":"Receita Federal, Solução de Consulta Cosit 95/2026 (venda de imóvel do ativo; cópia no site da Fenacon)","url":"https://fenacon.org.br/wp-content/uploads/2026/07/SC-Cosit-no-95-2026.pdf"},{"nome":"Lei 9.249/1995, arts. 3º, 15, 20 e 23 (lucro presumido e integralização de bens)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"},{"nome":"Lei 9.430/1996, art. 25 (ganho de capital no lucro presumido)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9430.htm"},{"nome":"Lei Complementar 214/2025 (IBS e CBS), arts. 251 a 261 e 487","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"},{"nome":"Lei Complementar 224/2025 (redução de benefícios fiscais)","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm"},{"nome":"Lei Complementar 239/2026","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"},{"nome":"Lei 15.270/2025 (IR sobre lucros e dividendos)","url":"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"},{"nome":"Código Civil, art. 50 (desconsideração da empresa)","url":"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"}],
+    faq: [["Quanto uma holding imobiliária paga sobre o aluguel?","No lucro presumido, em 2026, a soma de IRPJ, CSLL, PIS e Cofins fica entre 11,33% e 14,53% da receita. O valor maior aparece quando a base de cálculo passa de R$ 20 mil por mês e entra o adicional do Imposto de Renda. Com a CBS em 2027, a conta muda."],["Holding imobiliária paga ITBI ao receber imóveis dos sócios?","Na integralização de capital, não, até o valor que virou capital social. Em outubro de 2026, o STF decidiu (Tema 1.348) que isso vale mesmo para empresa que vive de compra, venda ou aluguel, salvo simulação ou fraude."],["Quantos imóveis preciso ter para abrir uma holding imobiliária?","A lei não exige um número mínimo. O que decide é a conta: a economia e a organização precisam superar o custo de contador, registros e obrigações da empresa."],["Vender um imóvel pela holding paga menos imposto?","Depende da origem do imóvel. Se foi comprado para revenda, a base presumida é de 8% para o IRPJ e 12% para a CSLL. Se fazia parte do ativo imobilizado da empresa, a Receita entende que há ganho de capital, tributado por inteiro."]],
     corpo: `
-<p>A <strong>holding imobiliária</strong> é uma empresa cuja atividade principal é <strong>comprar, vender, alugar ou administrar imóveis próprios</strong>. Ela é muito usada por quem tem vários imóveis e quer tratá-los como um negócio, com contabilidade, contratos e decisões centralizadas.</p>
+<p>A <strong>holding imobiliária</strong> é uma empresa criada para <strong>comprar, vender, alugar ou administrar imóveis próprios</strong>. Ela interessa a quem tem vários imóveis e quer tratá-los como negócio, com contabilidade, contratos e decisões em um só lugar. O imposto pode cair, mas isso depende do tipo de receita e de como cada imóvel entrou na empresa.</p>
 
-<h2>Holding imobiliária ou patrimonial?</h2>
+<nav class="sumario" aria-label="Nesta matéria"><strong>Nesta matéria</strong><ol>
+<li><a href="#diferenca">Holding imobiliária ou patrimonial?</a></li>
+<li><a href="#aluguel">Quanto paga sobre o aluguel</a></li>
+<li><a href="#venda">Quanto paga na venda</a></li>
+<li><a href="#entrada">Como os imóveis entram na empresa</a></li>
+<li><a href="#itbi">ITBI depois da decisão do STF</a></li>
+<li><a href="#reforma">IBS e CBS: o que muda em 2027</a></li>
+<li><a href="#quando">Quando vale a pena</a></li>
+<li><a href="#passos">Passo a passo</a></li>
+</ol></nav>
+
+<h2 id="diferenca">Holding imobiliária ou patrimonial?</h2>
 <p>Na prática, os nomes se misturam. A diferença está no foco:</p>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th></th><th>Imobiliária</th><th>Patrimonial</th></tr></thead>
+<tbody>
+<tr><td><strong>Objetivo</strong></td><td>Explorar imóveis como negócio</td><td>Organizar os bens da família e a sucessão</td></tr>
+<tr><td><strong>Receita típica</strong></td><td>Venda, aluguel em escala, projetos</td><td>Aluguel de imóveis que a família já tinha</td></tr>
+<tr><td><strong>Compra e venda</strong></td><td>Frequente</td><td>Eventual</td></tr>
+</tbody></table></div>
+<p>Para o fisco, o nome não importa. Valem o objeto escrito no contrato social e a atividade que a empresa exerce de fato. Se o seu caso é mais familiar, leia <a href="/blog/holding-patrimonial-imoveis/">holding patrimonial para imóveis</a>.</p>
+
+<h2 id="aluguel">Quanto paga sobre o aluguel</h2>
+<p>No lucro presumido, a lei considera que 32% do aluguel é lucro, e os impostos sobre a renda incidem sobre essa parte (Lei 9.249/1995, arts. 15 e 20). Em 2026, a conta fica assim:</p>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th>Tributo</th><th>Cálculo</th><th>Peso na receita</th></tr></thead>
+<tbody>
+<tr><td>IRPJ</td><td>15% sobre 32%</td><td>4,80%</td></tr>
+<tr><td>CSLL</td><td>9% sobre 32%</td><td>2,88%</td></tr>
+<tr><td>PIS e Cofins</td><td>0,65% + 3%</td><td>3,65%</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>11,33%</strong></td></tr>
+<tr><td>Adicional do IRPJ</td><td>10% sobre a base que passa de R$ 20 mil por mês</td><td>Até mais 3,20%</td></tr>
+</tbody></table></div>
+
+<h3>Exemplo: R$ 30 mil de aluguel por mês</h3>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th></th><th>Pessoa física</th><th>Holding no lucro presumido</th></tr></thead>
+<tbody>
+<tr><td>Base de cálculo da renda</td><td>R$ 30.000</td><td>R$ 9.600 (32%)</td></tr>
+<tr><td>Imposto no mês</td><td>Cerca de R$ 7.340 (tabela progressiva, até 27,5%)</td><td>Cerca de R$ 3.400 (11,33%)</td></tr>
+</tbody></table></div>
+<p><small>Exemplo ilustrativo, com as regras de 2026, sem outras rendas nem deduções. Na pessoa física, despesas como IPTU e taxa de administração pagas pelo dono podem reduzir a base. Na holding, falta somar o custo do contador e das obrigações da empresa.</small></p>
+<p>Dois pontos podem mudar esse resultado:</p>
 <ul>
-<li><strong>Patrimonial:</strong> concentra bens da família ou do empresário para organizar e planejar a sucessão. A renda costuma vir de aluguéis (veja <a href="/blog/holding-patrimonial-imoveis/">holding patrimonial</a>).</li>
-<li><strong>Imobiliária:</strong> tem a exploração de imóveis como negócio, com compra para revenda, locação em escala ou desenvolvimento de projetos.</li>
+<li><strong>Retirada do dinheiro:</strong> desde 2026, lucros acima de R$ 50 mil no mês, pagos pela mesma empresa à mesma pessoa, têm retenção de 10%. Veja <a href="/blog/lucros-e-dividendos-na-holding/">dividendos na holding</a>.</li>
+<li><strong>Receita acima de R$ 5 milhões por ano:</strong> os percentuais de presunção subiram 10% sobre a parte que passa desse valor (Lei Complementar 224/2025). O aumento vai a 20% com efeitos a partir de 2027 (Lei Complementar 239/2026).</li>
 </ul>
-<p>Para o fisco, o que importa é a atividade real e de onde vem a receita, e não o nome usado.</p>
 
-<h2>Tributação da renda</h2>
-<p>No lucro presumido, a base de cálculo do IRPJ e da CSLL é um percentual da receita, que varia conforme a atividade: na locação a presunção costuma ser bem maior que na venda de imóveis. Por isso, a mesma holding pode pagar cargas efetivas muito diferentes sobre aluguel e sobre venda. A comparação com a pessoa física e com o lucro real deve ser simulada pelo contador.</p>
+<h2 id="venda">Quanto paga na venda</h2>
+<p>Este é o ponto que mais surpreende. A mesma empresa pode pagar de duas formas, conforme a história do imóvel:</p>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th>Situação do imóvel</th><th>Como é tributado no lucro presumido</th></tr></thead>
+<tbody>
+<tr><td>Construído ou comprado para revenda, por empresa que tem essa atividade</td><td>Base de 8% para o IRPJ e 12% para a CSLL. Com PIS e Cofins, de 5,93% a 6,73% do preço em 2026</td></tr>
+<tr><td>Usado pela empresa, como a sede ou um galpão da operação</td><td>Ganho de capital: a diferença entre o preço e o valor contábil entra inteira na base. IRPJ e CSLL somam de 24% a 34% desse ganho</td></tr>
+</tbody></table></div>
+<p>Em <strong>junho de 2026</strong>, a Receita Federal reforçou esse entendimento na Solução de Consulta Cosit 95. O caso era de uma indústria que passou a alugar seus galpões e, anos depois, incluiu a compra e venda de imóveis no contrato social. A resposta foi que a venda desses galpões paga <strong>ganho de capital</strong>, mesmo que a contabilidade os tenha passado para o estoque.</p>
+<p>E o imóvel que sempre foi alugado por uma empresa que também tem a compra e venda como atividade? Uma orientação anterior (Cosit 7/2021) admite a tributação como receita da atividade. Como a fronteira é estreita, peça ao contador uma análise de cada imóvel <strong>antes</strong> de assinar a venda.</p>
 
-<h2>IBS e CBS: o que muda com a reforma</h2>
-<p>A Lei Complementar 214/2025 reduz as alíquotas de IBS e CBS em <strong>50%</strong> nas operações com bens imóveis e em <strong>70%</strong> na locação, na cessão onerosa e no arrendamento (art. 261). Na locação residencial existe ainda um <strong>redutor social</strong> por imóvel, abatido da base de cálculo a cada mês (art. 260). A transição para os novos tributos acontece ao longo dos próximos anos.</p>
-
-<h2>ITBI na hora de colocar os imóveis na holding</h2>
-<p>Em outubro de 2026, o STF decidiu (Tema 1.348) que a imunidade do ITBI na integralização de capital vale <strong>mesmo quando a empresa vive de compra, venda ou locação de imóveis</strong>. Antes, muitos municípios cobravam o imposto das holdings imobiliárias com base na atividade preponderante (Código Tributário Nacional, art. 37).</p>
-<p>Há limites: a imunidade cobre só o valor do imóvel que virou capital social, e o que passar disso pode ser tributado (Tema 796). O município também pode cobrar se demonstrar simulação ou fraude. Na compra comum de um imóvel pela holding, o ITBI continua devido.</p>
-
-<h2>Quando faz sentido</h2>
+<h2 id="entrada">Como os imóveis entram na empresa</h2>
+<p>O sócio pode transferir o imóvel para o capital da holding por dois valores (Lei 9.249/1995, art. 23):</p>
 <ul>
-<li>Vários imóveis com receita de aluguel relevante.</li>
-<li>Planos de comprar e vender imóveis com frequência.</li>
-<li>Vontade de separar o patrimônio imobiliário dos demais negócios do grupo, como uma controlada da <a href="/holding-empresarial/">holding empresarial</a>.</li>
+<li><strong>Valor da declaração de bens:</strong> não há ganho de capital na entrada. Em troca, a empresa herda um custo antigo e baixo, o que aumenta o ganho em uma venda futura.</li>
+<li><strong>Valor de mercado:</strong> a diferença é tributada agora, na pessoa física.</li>
 </ul>
-<div class="aviso">Conteúdo informativo. Estrutura societária e tributária deve ser definida com contador e advogado, com base nas regras em vigor.</div>`
+<p>Para imóveis que ficarão alugados por muitos anos, o valor declarado costuma ser o caminho natural. Para imóveis que serão vendidos logo, simule também a venda direta pela pessoa física, que pode sair mais barata.</p>
+
+<h2 id="itbi">ITBI depois da decisão do STF</h2>
+<p>Em outubro de 2026, o STF decidiu (Tema 1.348) que a imunidade do ITBI na integralização de capital vale <strong>mesmo quando a empresa vive de compra, venda ou locação de imóveis</strong>. Antes, muitos municípios cobravam o imposto das holdings imobiliárias por causa da atividade delas.</p>
+<p>Os limites:</p>
+<ul>
+<li>A imunidade cobre só o valor do imóvel que virou capital social. O que passar disso pode ser tributado (Tema 796).</li>
+<li>O município pode cobrar se demonstrar simulação ou fraude.</li>
+<li>Na compra comum de um imóvel pela holding, o ITBI continua devido.</li>
+</ul>
+
+<h2 id="reforma">IBS e CBS: o que muda em 2027</h2>
+<p>A partir de 2027, a CBS substitui PIS e Cofins. O IBS entra aos poucos nos anos seguintes. A Lei Complementar 214/2025 criou regras próprias para imóveis:</p>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th>Regra</th><th>O que diz</th></tr></thead>
+<tbody>
+<tr><td>Aluguel (art. 261)</td><td>Alíquotas de IBS e CBS reduzidas em 70%</td></tr>
+<tr><td>Venda (art. 261)</td><td>Alíquotas reduzidas em 50%</td></tr>
+<tr><td>Aluguel residencial (art. 260)</td><td>Abatimento de R$ 600 por mês e por imóvel na base de cálculo, com correção pelo IPCA</td></tr>
+<tr><td>Venda (arts. 257 e 258)</td><td>Redutor de ajuste: em regra, o custo de aquisição corrigido é abatido da base</td></tr>
+<tr><td>Contratos de aluguel antigos (art. 487)</td><td>Opção de pagar 3,65% da receita, para contratos por prazo determinado firmados até a publicação da lei, em janeiro de 2025, que cumpram as exigências de prova e registro</td></tr>
+</tbody></table></div>
+<p>A pessoa física também pode virar contribuinte desses tributos. No aluguel, isso acontece quando, no ano anterior, ela recebeu <strong>mais de R$ 240 mil</strong> e alugou <strong>mais de três imóveis</strong> (art. 251). Quem compara pessoa física e holding precisa refazer a conta com essas regras.</p>
+
+<h2 id="quando">Quando vale a pena</h2>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th>Tende a valer</th><th>Tende a não valer</th></tr></thead>
+<tbody>
+<tr><td>Vários imóveis, com renda de aluguel relevante</td><td>Um ou dois imóveis com aluguel baixo</td></tr>
+<tr><td>Compra e venda frequente, com imóveis adquiridos para isso</td><td>Imóvel da família que será vendido em pouco tempo</td></tr>
+<tr><td>Vários sócios ou herdeiros, com necessidade de regras</td><td>Imóveis sem escritura, registro ou com pendências</td></tr>
+<tr><td>Parte de um grupo maior, controlada por uma <a href="/holding-empresarial/">holding empresarial</a></td><td>Intenção de afastar bens de dívidas que já existem</td></tr>
+</tbody></table></div>
+<p>Sobre o último ponto: a Justiça pode desconsiderar a empresa quando há desvio de finalidade ou confusão patrimonial (Código Civil, art. 50). A holding organiza, mas não esconde patrimônio.</p>
+
+<h2 id="passos">Passo a passo</h2>
+<ol>
+<li><strong>Listar os imóveis:</strong> matrícula, valor declarado, valor de mercado, aluguel e pendências.</li>
+<li><strong>Separar por destino:</strong> os que serão alugados, os que serão vendidos e os que a família usa. Imóvel de uso próprio raramente ganha algo na empresa.</li>
+<li><strong>Simular:</strong> pessoa física e holding, com as regras de 2026 e de 2027.</li>
+<li><strong>Escrever o objeto social</strong> com as atividades reais, como locação, compra e venda.</li>
+<li><strong>Definir as regras dos sócios:</strong> administração, distribuição de lucros, saída e sucessão.</li>
+<li><strong>Integralizar e registrar:</strong> pedir ao município o reconhecimento da imunidade do ITBI e registrar a transferência no cartório de imóveis.</li>
+<li><strong>Atualizar os contratos de aluguel</strong> e receber na conta do CNPJ, sem misturar com a conta pessoal.</li>
+</ol>
+<p>Se o plano é construir para vender, a estrutura costuma ser outra: veja <a href="/blog/holding-e-incorporacao-imobiliaria/">holding de incorporação imobiliária, com SPE e RET</a>.</p>
+<div class="aviso"><strong>Importante:</strong> conteúdo informativo, com regras conferidas em 22 de dezembro de 2026. A estrutura societária e tributária deve ser definida com contador e advogado.</div>`
   },
   {
     slug: "holding-e-incorporacao-imobiliaria",
@@ -76,7 +166,7 @@ exports.materias = [
 <tr><td><strong>Holding</strong></td><td>Controla as SPEs, aporta capital e reinveste os lucros</td><td>Participações, marca e, em alguns grupos, a equipe de gestão</td></tr>
 <tr><td><strong>SPE</strong></td><td>Incorpora um único empreendimento</td><td>Terreno, projeto, financiamento, contratos de venda e receita daquela obra</td></tr>
 </tbody></table></div>
-<p>Quando a obra termina, as unidades são entregues e as obrigações se encerram, a SPE pode ser encerrada. A holding continua e usa o resultado no próximo projeto. Se o conceito ainda é novo para você, comece por <a href="/blog/o-que-e-holding-empresarial/">o que é holding empresarial</a>.</p>
+<p>Quando a obra termina, as unidades são entregues e as obrigações se encerram, a SPE pode ser encerrada. A holding continua e usa o resultado no próximo projeto. Se o conceito ainda é novo para você, comece por <a href="/holding-empresarial/">o que é holding empresarial</a>.</p>
 <p><small>Atenção ao termo: em direito societário, "incorporação" também é a operação em que uma empresa absorve outra. Aqui falamos de incorporação imobiliária, regulada pela Lei 4.591/1964.</small></p>
 
 <h2 id="spe">Por que uma SPE por empreendimento</h2>
@@ -263,45 +353,6 @@ exports.materias = [
 <div class="aviso"><strong>Importante:</strong> conteúdo informativo, com regras conferidas em 22 de dezembro de 2026. Não é recomendação de investimento. Defina a estrutura com contador e advogado.</div>`
   },
   {
-    slug: "o-que-e-holding-empresarial",
-    titulo: "Holding empresarial: o que é e quando faz sentido",
-    tituloCurto: "O que é holding empresarial",
-    descricao: "Entenda o que é uma holding empresarial, como ela controla as empresas do grupo, quais as vantagens reais e quando a estrutura não compensa.",
-    tema: "Holding",
-    data: "2026-11-11",
-    fontes: [{"nome":"Lei 6.404/1976 (Lei das S.A.), art. 2º, § 3º","url":"https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"},{"nome":"Código Civil (Lei 10.406/2002)","url":"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"}],
-    corpo: `
-<p>Quando um empresário passa a ter mais de um negócio, marcas próprias e imóveis, cada ativo costuma ficar em um lugar diferente: um CNPJ aqui, uma participação ali, bens no nome da pessoa física. A <strong>holding empresarial</strong> organiza esse conjunto: uma empresa no topo que detém as participações nas demais e concentra as decisões estratégicas.</p>
-
-<h2>Como funciona</h2>
-<p>A holding é sócia das empresas operacionais (as "controladas"). Quem decide os rumos do grupo, aprova investimentos e recebe os lucros das controladas é a holding, e os sócios da holding decidem num só lugar. A lei permite expressamente que uma sociedade tenha por objeto participar de outras sociedades (<a href="https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm" rel="noopener">Lei 6.404/1976, art. 2º, § 3º</a>), e o Código Civil trata das sociedades controladas e coligadas (arts. 1.097 a 1.101).</p>
-
-<h2>Vantagens reais</h2>
-<ul>
-<li><strong>Controle centralizado:</strong> um só centro de decisão para todas as empresas, com regras de governança únicas.</li>
-<li><strong>Alocação de capital:</strong> o lucro de uma empresa pode ser reinvestido em outra pela holding, sem passar antes pela pessoa física.</li>
-<li><strong>Separação de riscos:</strong> cada negócio continua em seu CNPJ; um problema numa controlada não contamina automaticamente as outras.</li>
-<li><strong>Marcas e ativos organizados:</strong> marcas, domínios e imóveis podem ficar na holding e ser licenciados ou alugados às empresas do grupo, com contratos formais.</li>
-<li><strong>Entrada de sócios e investidores:</strong> é possível trazer um sócio para um negócio específico sem abrir o restante do grupo.</li>
-</ul>
-
-<h2>Quando não compensa</h2>
-<ul>
-<li>Há uma única empresa pequena, sem perspectiva de outros negócios ou ativos.</li>
-<li>O custo de mais uma contabilidade e de obrigações acessórias supera o benefício de gestão.</li>
-<li>O objetivo é apenas fugir de dívidas existentes: a estrutura pode ser desconsiderada pela Justiça em caso de confusão patrimonial ou desvio de finalidade (Código Civil, art. 50).</li>
-</ul>
-
-<h2>Primeiros passos</h2>
-<ol>
-<li>Mapear empresas, participações, marcas, imóveis, contratos e dívidas.</li>
-<li>Definir o tipo de holding (<a href="/blog/holding-pura-mista-patrimonial/">pura, mista ou patrimonial</a>) e o regime tributário.</li>
-<li>Redigir contrato social e acordo de sócios com regras de governança.</li>
-<li>Transferir as participações e ativos, com a avaliação e os registros necessários.</li>
-</ol>
-<div class="aviso">Conteúdo informativo. Estrutura societária e tributária deve ser definida com contador e advogado, com base nas regras em vigor.</div>`
-  },
-  {
     slug: "holding-pura-mista-patrimonial",
     tituloSEO: "Holding pura, mista ou patrimonial: qual escolher",
     titulo: "Holding pura, mista ou patrimonial: qual estrutura escolher",
@@ -477,6 +528,7 @@ exports.pilar = {
   fontes: [{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"},{"nome":"Lei 6.404/1976 (Lei das S.A.), art. 2º, § 3º","url":"https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"},{"nome":"Código Civil (Lei 10.406/2002)","url":"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"},{"nome":"Lei 9.249/1995 (lucro presumido, lucros e integralização de bens)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"},{"nome":"Lei 15.270/2025 (IR sobre lucros e dividendos)","url":"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"},{"nome":"Lei Complementar 224/2025 (redução de benefícios fiscais)","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm"},{"nome":"Lei Complementar 239/2026","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"},{"nome":"Lei Complementar 214/2025 (IBS e CBS)","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"}],
   corpo: `
 <nav class="sumario" aria-label="Neste guia"><strong>Neste guia</strong><ol>
+<li><a href="#como-funciona">Como funciona</a></li>
 <li><a href="#exemplo">Um exemplo de grupo com holding</a></li>
 <li><a href="#quando">Quando vale a pena e quando não vale</a></li>
 <li><a href="#tributacao">Tributação: o que a holding paga</a></li>
@@ -486,6 +538,15 @@ exports.pilar = {
 <li><a href="#custos">Custos para considerar</a></li>
 <li><a href="#passos">Passo a passo para montar</a></li>
 </ol></nav>
+
+<h2 id="como-funciona">Como funciona</h2>
+<p>Quando um empresário passa a ter mais de um negócio, cada bem costuma ficar em um lugar: um CNPJ aqui, uma participação ali, imóveis e marcas no nome da pessoa física. A holding reúne esse conjunto:</p>
+<ol>
+<li>Os sócios têm quotas ou ações da holding, e decidem ali os rumos do grupo.</li>
+<li>A holding é sócia das empresas que operam, chamadas de <strong>controladas</strong>. Ela vota, aprova investimentos e recebe os lucros.</li>
+<li>Cada controlada continua com CNPJ, contabilidade, contratos e riscos próprios. Um problema em uma delas não passa automaticamente para as outras.</li>
+</ol>
+<p>A holding também pode ter só uma parte de um negócio, sem mandar nele. O Código Civil trata das sociedades controladas, das filiadas e das de simples participação nos arts. 1.097 a 1.101.</p>
 
 <h2 id="exemplo">Um exemplo de grupo com holding</h2>
 <p>Imagine uma empresária com uma rede de lojas, uma empresa de logística, duas marcas registradas e três imóveis comerciais. Sem holding, ela é sócia direta de tudo: recebe os lucros na pessoa física e, para investir em um negócio novo, precisa tirar o dinheiro de um lugar e colocar no outro.</p>
