@@ -35,7 +35,7 @@ function capaSVG(m, w, h) {
 
 (async () => {
   // Capas das matérias sem imagem própria (1200x630 para compartilhamento e 1200x800 para o cartão)
-  for (const m of materias.filter(x => !x.imagem || x.capaGerada)) {
+  for (const m of [...materias.filter(x => !x.imagem || x.capaGerada), { slug: 'simulador-holding', tema: 'Simulador 2027', tituloCurto: 'Aluguel na pessoa física ou na holding?' }]) {
     const nome = `capa-${m.slug}`;
     await sharp(Buffer.from(capaSVG(m, 1200, 630))).jpeg({ quality: 85, mozjpeg: true }).toFile(path.join(IMG, nome + '.jpg'));
     await sharp(Buffer.from(capaSVG(m, 1200, 800))).webp({ quality: 82 }).toFile(path.join(IMG, nome + '.webp'));

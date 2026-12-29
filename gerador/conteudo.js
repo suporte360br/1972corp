@@ -13,9 +13,9 @@ exports.materias = [
     descricao: "Holding imobiliária: quanto paga de imposto no aluguel e na venda, exemplo em números, ITBI após o STF, IBS e CBS em 2027 e como montar.",
     tema: "Holding",
     data: "2026-11-26",
-    revisado: "2026-12-22",
-    fontes: [{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"},{"nome":"Receita Federal, Solução de Consulta Cosit 95/2026 (venda de imóvel do ativo; cópia no site da Fenacon)","url":"https://fenacon.org.br/wp-content/uploads/2026/07/SC-Cosit-no-95-2026.pdf"},{"nome":"Lei 9.249/1995, arts. 3º, 15, 20 e 23 (lucro presumido e integralização de bens)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"},{"nome":"Lei 9.430/1996, art. 25 (ganho de capital no lucro presumido)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9430.htm"},{"nome":"Lei Complementar 214/2025 (IBS e CBS), arts. 251 a 261 e 487","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"},{"nome":"Lei Complementar 224/2025 (redução de benefícios fiscais)","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm"},{"nome":"Lei Complementar 239/2026","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"},{"nome":"Lei 15.270/2025 (IR sobre lucros e dividendos)","url":"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"},{"nome":"Código Civil, art. 50 (desconsideração da empresa)","url":"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"}],
-    faq: [["Quanto uma holding imobiliária paga sobre o aluguel?","No lucro presumido, em 2026, a soma de IRPJ, CSLL, PIS e Cofins fica entre 11,33% e 14,53% da receita. O valor maior aparece quando a base de cálculo passa de R$ 20 mil por mês e entra o adicional do Imposto de Renda. Com a CBS em 2027, a conta muda."],["Holding imobiliária paga ITBI ao receber imóveis dos sócios?","Na integralização de capital, não, até o valor que virou capital social. Em outubro de 2026, o STF decidiu (Tema 1.348) que isso vale mesmo para empresa que vive de compra, venda ou aluguel, salvo simulação ou fraude."],["Quantos imóveis preciso ter para abrir uma holding imobiliária?","A lei não exige um número mínimo. O que decide é a conta: a economia e a organização precisam superar o custo de contador, registros e obrigações da empresa."],["Vender um imóvel pela holding paga menos imposto?","Depende da origem do imóvel. Se foi comprado para revenda, a base presumida é de 8% para o IRPJ e 12% para a CSLL. Se fazia parte do ativo imobilizado da empresa, a Receita entende que há ganho de capital, tributado por inteiro."]],
+    revisado: "2026-12-29",
+    fontes: [{"nome":"Resolução do Senado 61/2026 (alíquota de referência da CBS em 2027)","url":"https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html"},{"nome":"STF, Tema 1.348 (ITBI na integralização de capital)","url":"https://noticias.stf.jus.br/postsnoticias/imunidade-de-itbi-na-integralizacao-de-capital-vale-tambem-para-empresas-do-setor-imobiliario-decide-stf/"},{"nome":"Receita Federal, Solução de Consulta Cosit 95/2026 (venda de imóvel do ativo; cópia no site da Fenacon)","url":"https://fenacon.org.br/wp-content/uploads/2026/07/SC-Cosit-no-95-2026.pdf"},{"nome":"Lei 9.249/1995, arts. 3º, 15, 20 e 23 (lucro presumido e integralização de bens)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"},{"nome":"Lei 9.430/1996, art. 25 (ganho de capital no lucro presumido)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9430.htm"},{"nome":"Lei Complementar 214/2025 (IBS e CBS), arts. 251 a 261 e 487","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"},{"nome":"Lei Complementar 224/2025 (redução de benefícios fiscais)","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm"},{"nome":"Lei Complementar 239/2026","url":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"},{"nome":"Lei 15.270/2025 (IR sobre lucros e dividendos)","url":"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"},{"nome":"Código Civil, art. 50 (desconsideração da empresa)","url":"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"}],
+    faq: [["Quanto uma holding imobiliária paga sobre o aluguel?","No lucro presumido, em 2027, a soma de IRPJ, CSLL, CBS e IBS fica entre 10,83% e 14,03% da receita. O valor maior aparece quando a base de cálculo passa de R$ 20 mil por mês e entra o adicional do Imposto de Renda. Em 2026, com PIS e Cofins, a faixa era de 11,33% a 14,53%."],["Holding imobiliária paga ITBI ao receber imóveis dos sócios?","Na integralização de capital, não, até o valor que virou capital social. Em outubro de 2026, o STF decidiu (Tema 1.348) que isso vale mesmo para empresa que vive de compra, venda ou aluguel, salvo simulação ou fraude."],["Quantos imóveis preciso ter para abrir uma holding imobiliária?","A lei não exige um número mínimo. O que decide é a conta: a economia e a organização precisam superar o custo de contador, registros e obrigações da empresa."],["Vender um imóvel pela holding paga menos imposto?","Depende da origem do imóvel. Se foi comprado para revenda, a base presumida é de 8% para o IRPJ e 12% para a CSLL. Se fazia parte do ativo imobilizado da empresa, a Receita entende que há ganho de capital, tributado por inteiro."]],
     corpo: `
 <p>A <strong>holding imobiliária</strong> é uma empresa criada para <strong>comprar, vender, alugar ou administrar imóveis próprios</strong>. Ela interessa a quem tem vários imóveis e quer tratá-los como negócio, com contabilidade, contratos e decisões em um só lugar. O imposto pode cair, mas isso depende do tipo de receita e de como cada imóvel entrou na empresa.</p>
 
@@ -42,15 +42,16 @@ exports.materias = [
 <p>Para o fisco, o nome não importa. Valem o objeto escrito no contrato social e a atividade que a empresa exerce de fato. Se o seu caso é mais familiar, leia <a href="/blog/holding-patrimonial-imoveis/">holding patrimonial para imóveis</a>.</p>
 
 <h2 id="aluguel">Quanto paga sobre o aluguel</h2>
-<p>No lucro presumido, a lei considera que 32% do aluguel é lucro, e os impostos sobre a renda incidem sobre essa parte (Lei 9.249/1995, arts. 15 e 20). Em 2026, a conta fica assim:</p>
+<p>No lucro presumido, a lei considera que 32% do aluguel é lucro, e os impostos sobre a renda incidem sobre essa parte (Lei 9.249/1995, arts. 15 e 20). A CBS e o IBS substituem PIS e Cofins em 2027, e a conta fica assim:</p>
 <div class="rolagem"><table class="tabela">
-<thead><tr><th>Tributo</th><th>Cálculo</th><th>Peso na receita</th></tr></thead>
+<thead><tr><th>Tributo</th><th>Cálculo</th><th>Em 2026</th><th>Em 2027</th></tr></thead>
 <tbody>
-<tr><td>IRPJ</td><td>15% sobre 32%</td><td>4,80%</td></tr>
-<tr><td>CSLL</td><td>9% sobre 32%</td><td>2,88%</td></tr>
-<tr><td>PIS e Cofins</td><td>0,65% + 3%</td><td>3,65%</td></tr>
-<tr><td><strong>Total</strong></td><td></td><td><strong>11,33%</strong></td></tr>
-<tr><td>Adicional do IRPJ</td><td>10% sobre a base que passa de R$ 20 mil por mês</td><td>Até mais 3,20%</td></tr>
+<tr><td>IRPJ</td><td>15% sobre 32%</td><td>4,80%</td><td>4,80%</td></tr>
+<tr><td>CSLL</td><td>9% sobre 32%</td><td>2,88%</td><td>2,88%</td></tr>
+<tr><td>PIS e Cofins</td><td>0,65% + 3%</td><td>3,65%</td><td>Extintos</td></tr>
+<tr><td>CBS e IBS</td><td>10,4% + 0,1%, com redução de 70%</td><td>Fase de teste</td><td>3,15%</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>11,33%</strong></td><td><strong>10,83%</strong></td></tr>
+<tr><td>Adicional do IRPJ</td><td>10% sobre a base que passa de R$ 20 mil por mês</td><td>Até mais 3,20%</td><td>Até mais 3,20%</td></tr>
 </tbody></table></div>
 
 <h3>Exemplo: R$ 30 mil de aluguel por mês</h3>
@@ -58,9 +59,10 @@ exports.materias = [
 <thead><tr><th></th><th>Pessoa física</th><th>Holding no lucro presumido</th></tr></thead>
 <tbody>
 <tr><td>Base de cálculo da renda</td><td>R$ 30.000</td><td>R$ 9.600 (32%)</td></tr>
-<tr><td>Imposto no mês</td><td>Cerca de R$ 7.340 (tabela progressiva, até 27,5%)</td><td>Cerca de R$ 3.400 (11,33%)</td></tr>
+<tr><td>Imposto no mês</td><td>Cerca de R$ 7.170 (tabela progressiva, até 27,5%)</td><td>Cerca de R$ 3.250 (10,83%)</td></tr>
 </tbody></table></div>
-<p><small>Exemplo ilustrativo, com as regras de 2026, sem outras rendas nem deduções. Na pessoa física, despesas como IPTU e taxa de administração pagas pelo dono podem reduzir a base. Na holding, falta somar o custo do contador e das obrigações da empresa.</small></p>
+<p><small>Exemplo ilustrativo, com as regras de 2027 e a tabela do Imposto de Renda em vigor em dezembro de 2026, sem outras rendas e com o desconto simplificado. Na pessoa física, despesas como IPTU e taxa de administração pagas pelo dono podem reduzir a base. Na holding, falta somar o custo do contador e das obrigações da empresa.</small></p>
+<p><strong>Quer fazer a conta com os seus números?</strong> Use o <a href="/simulador-holding/">simulador de aluguel na pessoa física ou na holding</a>, que é grátis e já traz as regras de 2027.</p>
 <p>Dois pontos podem mudar esse resultado:</p>
 <ul>
 <li><strong>Retirada do dinheiro:</strong> desde 2026, lucros acima de R$ 50 mil no mês, pagos pela mesma empresa à mesma pessoa, têm retenção de 10%. Veja <a href="/blog/lucros-e-dividendos-na-holding/">dividendos na holding</a>.</li>
@@ -96,12 +98,12 @@ exports.materias = [
 </ul>
 
 <h2 id="reforma">IBS e CBS: o que muda em 2027</h2>
-<p>A partir de 2027, a CBS substitui PIS e Cofins. O IBS entra aos poucos nos anos seguintes. A Lei Complementar 214/2025 criou regras próprias para imóveis:</p>
+<p>A partir de 2027, a CBS substitui PIS e Cofins. O Senado fixou a alíquota de referência em <strong>10,5%</strong> para 2027 (Resolução 61/2026). Na cobrança, são 10,4% de CBS e 0,1% de IBS, que só cresce a partir de 2029. Com a redução de 70% para locação, o aluguel paga <strong>3,15%</strong>. A Lei Complementar 214/2025 criou regras próprias para imóveis:</p>
 <div class="rolagem"><table class="tabela">
 <thead><tr><th>Regra</th><th>O que diz</th></tr></thead>
 <tbody>
 <tr><td>Aluguel (art. 261)</td><td>Alíquotas de IBS e CBS reduzidas em 70%</td></tr>
-<tr><td>Venda (art. 261)</td><td>Alíquotas reduzidas em 50%</td></tr>
+<tr><td>Venda (art. 261)</td><td>Alíquotas reduzidas em 50%: em 2027, 5,25%</td></tr>
 <tr><td>Aluguel residencial (art. 260)</td><td>Abatimento de R$ 600 por mês e por imóvel na base de cálculo, com correção pelo IPCA</td></tr>
 <tr><td>Venda (arts. 257 e 258)</td><td>Redutor de ajuste: em regra, o custo de aquisição corrigido é abatido da base</td></tr>
 <tr><td>Contratos de aluguel antigos (art. 487)</td><td>Opção de pagar 3,65% da receita, para contratos por prazo determinado firmados até a publicação da lei, em janeiro de 2025, que cumpram as exigências de prova e registro</td></tr>
@@ -130,7 +132,7 @@ exports.materias = [
 <li><strong>Atualizar os contratos de aluguel</strong> e receber na conta do CNPJ, sem misturar com a conta pessoal.</li>
 </ol>
 <p>Se o plano é construir para vender, a estrutura costuma ser outra: veja <a href="/blog/holding-e-incorporacao-imobiliaria/">holding de incorporação imobiliária, com SPE e RET</a>.</p>
-<div class="aviso"><strong>Importante:</strong> conteúdo informativo, com regras conferidas em 22 de dezembro de 2026. A estrutura societária e tributária deve ser definida com contador e advogado.</div>`
+<div class="aviso"><strong>Importante:</strong> conteúdo informativo, com regras conferidas em 29 de dezembro de 2026. A estrutura societária e tributária deve ser definida com contador e advogado.</div>`
   },
   {
     slug: "holding-e-incorporacao-imobiliaria",
@@ -389,7 +391,7 @@ exports.materias = [
     slug: "registro-de-marca-no-inpi",
     titulo: "Registro de marca no INPI: etapas, prazos e renovação",
     tituloCurto: "Registro de marca no INPI",
-    descricao: "Como registrar uma marca no INPI: pesquisa, pedido, oposição, deferimento, pagamento do primeiro decênio, renovação a cada 10 anos e caducidade por falta de uso.",
+    descricao: "Registro de marca no INPI: quem pode pedir, etapas, prazos, renovação a cada 10 anos e como a holding organiza as marcas do grupo.",
     tema: "Marcas",
     data: "2026-11-11",
     fontes: [{"nome":"Lei 9.279/1996 (Lei da Propriedade Industrial)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9279.htm"},{"nome":"INPI – Marcas (portal oficial)","url":"https://www.gov.br/inpi/pt-br/servicos/marcas"}],
@@ -426,35 +428,104 @@ exports.materias = [
   },
   {
     slug: "lucros-e-dividendos-na-holding",
-    titulo: "Lucros e dividendos na holding: o que muda com a Lei 15.270/2025",
-    tituloSEO: "Dividendos na holding: o que muda em 2026",
-    tituloCurto: "Dividendos na holding em 2026",
-    descricao: "A partir de 2026, dividendos acima de R$ 50 mil por mês pagos a uma pessoa física têm retenção de 10%. Veja o efeito na holding e no grupo de empresas.",
+    titulo: "Lucros e dividendos na holding: retenção de 10% e imposto mínimo",
+    tituloSEO: "Dividendos na holding: quanto paga em 2026 e 2027",
+    tituloCurto: "Dividendos na holding",
+    descricao: "Dividendos na holding: quando há retenção de 10%, exemplos em números, imposto mínimo acima de R$ 600 mil, lucros de 2025 e como planejar.",
     tema: "Tributação",
     data: "2026-11-11",
-    fontes: [{"nome":"Lei 15.270/2025 (IR sobre lucros e dividendos)","url":"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"}],
+    revisado: "2026-12-29",
+    fontes: [{"nome":"Receita Federal: Perguntas e Respostas sobre a tributação de altas rendas, lucros e dividendos","url":"https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/dezembro/receita-federal-lanca-perguntas-e-respostas-sobre-tributacao-de-altas-rendas-consideracoes-sobre-lucros-e-dividendos/manual_padrao_rfb_per_tributacao_sutri_v2.pdf"},{"nome":"Lei 15.270/2025 (IR sobre lucros e dividendos)","url":"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm"},{"nome":"Lei 9.249/1995, art. 10 (lucros e dividendos)","url":"https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"}],
+    faq: [["Qual é o limite para receber dividendos sem retenção?","R$ 50 mil por mês, pagos pela mesma empresa à mesma pessoa física. Até esse valor não há retenção na fonte. Acima dele, os 10% incidem sobre o total, e não só sobre o que passou do limite."],["Dividendos pagos por uma empresa à holding têm retenção?","A retenção mensal vale para pagamentos a pessoas físicas. O lucro que sobe de uma controlada para a holding, ambas no Brasil, fica fora dela. O imposto pode aparecer quando a holding distribui aos sócios."],["Empresa do Simples Nacional também retém os 10%?","Sim, segundo a Receita Federal. A regra dos R$ 50 mil por mês vale também para empresas do Simples."],["Usar o lucro para aumentar o capital da empresa evita a retenção?","Não. Para a Receita, incorporar lucro ao capital a partir de 2026 é uma forma de emprego do lucro e segue a mesma regra dos R$ 50 mil por mês."],["A retenção de 10% é definitiva?","Não. É uma antecipação, deduzida do imposto mínimo na declaração anual. Quem soma menos de R$ 600 mil de renda no ano pode ter o valor restituído."]],
     corpo: `
-<p>Por muitos anos, lucros e dividendos distribuídos aos sócios ficaram isentos de Imposto de Renda. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm" rel="noopener">Lei 15.270/2025</a> mudou esse quadro a partir de janeiro de 2026, e isso afeta diretamente o planejamento de quem tem holding.</p>
+<p>Desde janeiro de 2026, a <strong>distribuição de lucros e dividendos</strong> aos sócios pode ter Imposto de Renda. A Lei 15.270/2025 criou uma retenção mensal de 10% e um imposto mínimo anual para rendas altas. Para quem tem holding, a pergunta deixou de ser só "quanto distribuir" e passou a ser também "quando, por qual empresa e para quem".</p>
 
-<h2>A regra principal</h2>
-<p>Quando uma <strong>mesma empresa</strong> paga a uma <strong>mesma pessoa física</strong> residente no Brasil mais de <strong>R$ 50 mil em lucros e dividendos no mesmo mês</strong>, há retenção na fonte de <strong>10% de Imposto de Renda sobre o valor total</strong>, sem deduções. Se houver vários pagamentos no mês, o cálculo considera a soma. A lei também criou uma tributação mínima anual para rendas muito altas, apurada na declaração.</p>
+<nav class="sumario" aria-label="Nesta matéria"><strong>Nesta matéria</strong><ol>
+<li><a href="#regra">A regra dos R$ 50 mil por mês</a></li>
+<li><a href="#exemplos">Exemplos em números</a></li>
+<li><a href="#holding">O que muda para a holding</a></li>
+<li><a href="#minimo">Imposto mínimo acima de R$ 600 mil por ano</a></li>
+<li><a href="#antigos">Lucros apurados até 2025</a></li>
+<li><a href="#capital">Aumentar o capital com lucros</a></li>
+<li><a href="#exterior">Sócios que moram no exterior</a></li>
+<li><a href="#planejar">Como planejar a distribuição</a></li>
+</ol></nav>
 
-<h2>O que isso significa para a holding</h2>
+<h2 id="regra">A regra dos R$ 50 mil por mês</h2>
+<p>Quando uma <strong>mesma empresa</strong> paga a uma <strong>mesma pessoa física</strong> residente no Brasil mais de <strong>R$ 50 mil em lucros no mesmo mês</strong>, ela retém <strong>10% sobre o valor total</strong>. Três detalhes fazem diferença:</p>
 <ul>
-<li><strong>A regra mira a pessoa física:</strong> a retenção mensal vale para pagamentos a pessoas físicas. O fluxo entre controladas e a holding (empresa para empresa) não é o alvo dessa retenção.</li>
-<li><strong>Reinvestir passa a valer mais:</strong> manter o lucro na holding para investir em outra empresa do grupo evita a retenção que ocorreria ao distribuir à pessoa física.</li>
-<li><strong>Calendário de distribuição:</strong> como o limite é mensal e por empresa pagadora, a política de distribuição (valores e datas) precisa ser planejada com o contador.</li>
-<li><strong>Pró-labore e dividendos:</strong> a combinação entre remuneração dos administradores e distribuição de lucros deve ser revista à luz das novas regras.</li>
+<li><strong>O total é tributado:</strong> a retenção não incide só sobre a parte que passa de R$ 50 mil.</li>
+<li><strong>Pagamentos do mês se somam:</strong> dividir o valor em várias transferências no mesmo mês não muda o resultado.</li>
+<li><strong>A empresa recolhe:</strong> o prazo vai até o último dia útil do segundo decêndio do mês seguinte, com o código de receita 1841.</li>
 </ul>
+<p>A regra vale para empresas do lucro real, do lucro presumido e, segundo a Receita Federal, também do <strong>Simples Nacional</strong>.</p>
 
-<h2>Checklist para a holding</h2>
+<h2 id="exemplos">Exemplos em números</h2>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th>Situação no mês</th><th>Retenção</th></tr></thead>
+<tbody>
+<tr><td>Um sócio recebe R$ 50.000 de uma empresa</td><td>Zero</td></tr>
+<tr><td>Um sócio recebe R$ 60.000 de uma empresa</td><td>R$ 6.000 (10% do total)</td></tr>
+<tr><td>Dois sócios recebem R$ 45.000 cada, da mesma empresa</td><td>Zero</td></tr>
+<tr><td>Um sócio recebe R$ 30.000 no dia 5 e R$ 30.000 no dia 25, da mesma empresa</td><td>R$ 6.000 (os pagamentos se somam)</td></tr>
+<tr><td>Uma controlada paga R$ 200.000 à holding, ambas no Brasil</td><td>Fora da retenção mensal, que mira pessoas físicas</td></tr>
+</tbody></table></div>
+<p>Repare no degrau: quem recebe R$ 50.000 fica com tudo, e quem recebe R$ 51.000 fica, naquele mês, com R$ 45.900. A diferença pode ser acertada na declaração, mas o dinheiro sai antes.</p>
+
+<h2 id="holding">O que muda para a holding</h2>
+<p>A holding fica entre as empresas do grupo e as pessoas físicas. Isso traz efeitos práticos:</p>
+<ul>
+<li><strong>O lucro circula no grupo:</strong> a retenção mensal não alcança o que uma controlada paga à holding. O dinheiro pode ir para outro negócio antes de chegar ao sócio.</li>
+<li><strong>A distribuição se concentra:</strong> se cada empresa pagava o sócio direto, cada uma tinha o seu limite de R$ 50 mil. Com tudo passando pela holding, o limite é um só.</li>
+<li><strong>O patrimônio pessoal continua separado:</strong> deixar lucro na holding não autoriza pagar contas do sócio pela empresa. Isso gera confusão patrimonial e pode ser tratado como distribuição disfarçada.</li>
+</ul>
+<p>O segundo ponto surpreende muita gente. A holding facilita reinvestir, mas não reduz sozinha o imposto de quem precisa do dinheiro todo mês.</p>
+<h3>E se a holding vive de aluguéis?</h3>
+<p>Com dois ou três sócios, é preciso um aluguel alto para cada um passar de R$ 50 mil por mês. O <a href="/simulador-holding/">simulador de aluguel na pessoa física ou na holding</a> já inclui essa retenção na conta. Para entender os impostos da empresa, veja também <a href="/blog/holding-imobiliaria/">como a holding imobiliária é tributada</a>.</p>
+
+<h2 id="minimo">Imposto mínimo acima de R$ 600 mil por ano</h2>
+<p>A segunda regra olha para o <strong>ano inteiro</strong>. Quem soma mais de R$ 600 mil de rendimentos no ano, incluindo dividendos, precisa conferir se pagou um mínimo de imposto. A primeira apuração é na declaração de 2027, sobre a renda de 2026.</p>
+<div class="rolagem"><table class="tabela">
+<thead><tr><th>Renda no ano</th><th>Alíquota mínima</th><th>Imposto mínimo</th></tr></thead>
+<tbody>
+<tr><td>Até R$ 600 mil</td><td>Não se aplica</td><td>Zero</td></tr>
+<tr><td>R$ 750 mil</td><td>2,5%</td><td>R$ 18.750</td></tr>
+<tr><td>R$ 900 mil</td><td>5%</td><td>R$ 45.000</td></tr>
+<tr><td>R$ 1,05 milhão</td><td>7,5%</td><td>R$ 78.750</td></tr>
+<tr><td>R$ 1,2 milhão ou mais</td><td>10%</td><td>R$ 120.000 em R$ 1,2 milhão</td></tr>
+</tbody></table></div>
+<p>Do valor mínimo são descontados o imposto já pago sobre as outras rendas e a retenção de 10% feita durante o ano. Só a diferença, se houver, é cobrada. Algumas rendas ficam fora da soma, e a lista está na própria lei.</p>
+<p>Há ainda um <strong>redutor</strong>: se o imposto pago pela empresa sobre o lucro, somado ao mínimo da pessoa, passar de 34% para as empresas em geral, a cobrança diminui. O cálculo depende da contabilidade da empresa, e este é um motivo a mais para mantê-la em dia.</p>
+
+<h2 id="antigos">Lucros apurados até 2025</h2>
+<p>Os lucros gerados até 2025 podem continuar isentos, mesmo pagos agora, se três condições forem cumpridas:</p>
 <ol>
-<li>Revisar com o contador a política de distribuição de lucros para 2026.</li>
-<li>Registrar em ata as deliberações de distribuição.</li>
-<li>Mapear quanto cada sócio recebe por mês de cada empresa do grupo.</li>
-<li>Avaliar se o lucro deve ser distribuído ou reinvestido pela holding.</li>
+<li>o resultado é de 2025 ou de anos anteriores;</li>
+<li>a distribuição foi aprovada pelos sócios até 31 de dezembro de 2025;</li>
+<li>o pagamento ocorre até 2028, do jeito previsto no ato de aprovação.</li>
 </ol>
-<div class="aviso">As regras de transição e os detalhes da tributação mínima anual dependem do caso concreto. Confirme com o contador antes de decidir.</div>`
+<p>Uma liminar do STF, de dezembro de 2025 (ADIs 7912 e 7914), estendeu o prazo de aprovação para 31 de janeiro de 2026. É uma decisão provisória. Quem usou esse prazo extra deve acompanhar o julgamento com o advogado.</p>
+<p>Na prática, guarde a ata ou a deliberação, o balanço que serviu de base e o registro do valor a pagar no passivo da empresa. Sem esses papéis, fica difícil provar que o pagamento de hoje se refere a lucro antigo.</p>
+
+<h2 id="capital">Aumentar o capital com lucros</h2>
+<p>Muitos grupos usavam o lucro para aumentar o capital da empresa, sem passar pelo sócio. A Receita Federal entende que, desde 2026, isso também é uma forma de entregar o lucro. Se a parte de um sócio passar de R$ 50 mil no mês, há retenção de 10%.</p>
+<p>O valor incorporado também entra na conta do imposto mínimo anual. Em troca, pode ser somado ao custo das quotas na declaração do sócio, o que reduz o ganho em uma venda futura. Manter o lucro em reserva, sem distribuir nem capitalizar, é uma situação diferente e deve ser decidida em ata.</p>
+
+<h2 id="exterior">Sócios que moram no exterior</h2>
+<p>Para sócios que vivem fora do Brasil, a retenção é de 10% <strong>sobre qualquer valor</strong>: o limite de R$ 50 mil não se aplica. O recolhimento é feito na data do pagamento. Lucros até 2025, aprovados no prazo, seguem a mesma regra de transição.</p>
+
+<h2 id="planejar">Como planejar a distribuição</h2>
+<ol>
+<li><strong>Mapeie os pagamentos:</strong> quanto cada sócio recebe, de cada empresa, em cada mês.</li>
+<li><strong>Defina uma política:</strong> valores e datas previsíveis evitam um mês com pagamento alto e retenção desnecessária.</li>
+<li><strong>Projete a renda do ano:</strong> quem vai passar de R$ 600 mil deve calcular o mínimo antes de dezembro.</li>
+<li><strong>Reveja o pró-labore:</strong> ele paga INSS e Imposto de Renda pela tabela, mas também conta como imposto pago no cálculo do mínimo.</li>
+<li><strong>Separe os lucros antigos:</strong> controle o que foi aprovado até 2025 em conta própria.</li>
+<li><strong>Registre em ata:</strong> distribuir, reinvestir ou guardar são decisões que precisam de documento.</li>
+</ol>
+<p>Essas escolhas fazem parte da governança do grupo. Veja no <a href="/holding-empresarial/">guia de holding empresarial</a> como elas se encaixam na estrutura.</p>
+<div class="aviso"><strong>Importante:</strong> conteúdo informativo, com regras conferidas em 29 de dezembro de 2026. Confirme com o contador antes de decidir.</div>
+`
   },
   {
     slug: "holding-patrimonial-imoveis",
@@ -464,7 +535,7 @@ exports.materias = [
     descricao: "Entenda como funciona uma holding patrimonial, quais as vantagens para proprietários de imóveis, os custos envolvidos e os cuidados antes de abrir uma.",
     tema: "Patrimônio",
     data: "2026-10-20",
-    revisado: "2026-12-22",
+    revisado: "2026-12-29",
     imagem: "holding.jpg",
     imagemAlt: "Esquema de holding patrimonial reunindo casas, apartamento, lotes, fazenda, carro e quotas de empresa",
     corpo: `
@@ -487,7 +558,7 @@ exports.materias = [
 <h3>Gestão profissional e centralizada</h3>
 <p>Contratos, recebimentos, despesas e impostos ficam num só CNPJ, com contabilidade própria. Isso facilita enxergar a rentabilidade de cada imóvel e tomar decisões.</p>
 <h3>Tributação dos aluguéis</h3>
-<p>Na pessoa física, o aluguel entra na tabela progressiva do Imposto de Renda, que chega a 27,5%. Numa empresa do lucro presumido, a carga sobre receitas de locação costuma ser menor. A comparação depende do valor dos aluguéis e das regras em vigor. A reforma tributária (Emenda Constitucional 132/2023 e leis que a regulamentam) mudou a tributação sobre locação e venda de imóveis por empresas, então qualquer simulação precisa ser feita com as regras atuais.</p>
+<p>Na pessoa física, o aluguel entra na tabela progressiva do Imposto de Renda, que chega a 27,5%. Numa empresa do lucro presumido, a carga sobre receitas de locação costuma ser menor. A comparação depende do valor dos aluguéis e das regras em vigor: faça a sua no <a href="/simulador-holding/">simulador de aluguel na pessoa física ou na holding</a>. A reforma tributária (Emenda Constitucional 132/2023 e leis que a regulamentam) mudou a tributação sobre locação e venda de imóveis por empresas, então qualquer simulação precisa ser feita com as regras atuais.</p>
 
 <h2 id="custos">Custos e pontos de atenção</h2>
 <ul>
@@ -586,7 +657,7 @@ exports.pilar = {
 <li><strong>Dividendos para a pessoa física (2026):</strong> retenção de 10% quando a mesma empresa paga mais de R$ 50 mil no mês à mesma pessoa. O dinheiro que fica na holding para reinvestir não passa por essa retenção.</li>
 <li><strong>Tributação mínima anual (2026):</strong> alcança pessoas físicas com rendimentos acima de R$ 600 mil no ano. Entenda em <a href="/blog/lucros-e-dividendos-na-holding/">dividendos na holding</a>.</li>
 <li><strong>Lucro presumido acima de R$ 5 milhões por ano:</strong> os percentuais de presunção subiram 10% sobre o que passa desse valor (Lei Complementar 224/2025). O aumento vai a 20% com efeitos a partir de 2027 (Lei Complementar 239/2026).</li>
-<li><strong>IBS e CBS:</strong> a CBS substitui PIS e Cofins em 2027. Aluguéis e serviços entre empresas do grupo precisam ser recalculados.</li>
+<li><strong>IBS e CBS:</strong> a CBS substitui PIS e Cofins em 2027, com alíquota de referência de 10,5% fixada pelo Senado (Resolução 61/2026). Aluguéis e serviços entre empresas do grupo precisam ser recalculados.</li>
 </ul>
 
 <h2 id="itbi">Imóveis e ITBI depois da decisão do STF</h2>

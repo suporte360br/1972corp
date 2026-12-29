@@ -4,12 +4,12 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { materias, removidas, unidas = [], pilar } = require('./conteudo');
+const simulador = require('./simulador');
 
 const RAIZ = path.join(__dirname, '..');
 const SITE = 'https://1972corp.com.br';
 const NOME = '1972corp';
 const EMAIL = 'contato@1972corp.com.br';
-const HOJE = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); // data de Brasília, AAAA-MM-DD
 
 const hash = f => crypto.createHash('md5').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex').slice(0, 8);
 const V_CSS = hash('assets/css/style.css');
@@ -41,6 +41,7 @@ const icones = {
 const MENU = [
   ['/', 'Início'],
   ['/holding-empresarial/', 'Holding empresarial'],
+  ['/simulador-holding/', 'Simulador'],
   ['/sobre/', 'Sobre'],
   ['/blog/', 'Blog'],
   ['/area/', 'Área restrita'],
@@ -155,6 +156,7 @@ ${conteudo}
           <h2>Navegação</h2>
           <ul>
             <li><a href="/holding-empresarial/">Holding empresarial</a></li>
+            <li><a href="/simulador-holding/">Simulador de holding</a></li>
             <li><a href="/sobre/">Sobre a 1972corp</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/contato/">Contato</a></li>
@@ -311,7 +313,19 @@ paginas['index.html'] = pagina({
       </div>
     </section>
 
-    <section class="secao" aria-labelledby="blog-titulo">
+    <section class="secao">
+      <div class="container">
+        <div class="chamada">
+          <div>
+            <h2>Aluguel na pessoa física ou na holding?</h2>
+            <p>Simule grátis, com as regras de 2027, e veja a partir de quanto a empresa compensa.</p>
+          </div>
+          <a class="botao botao-primario" href="/simulador-holding/">Abrir o simulador</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-alt" aria-labelledby="blog-titulo">
       <div class="container">
         <div class="secao-cabeca">
           <span class="sobretitulo">Blog</span>
@@ -325,7 +339,7 @@ paginas['index.html'] = pagina({
       </div>
     </section>
 
-    <section class="secao secao-alt faq" aria-labelledby="faq-titulo">
+    <section class="secao faq" aria-labelledby="faq-titulo">
       <div class="container larg-820">
         <div class="secao-cabeca">
           <span class="sobretitulo">Dúvidas frequentes</span>
@@ -364,7 +378,7 @@ paginas['imoveis/index.html'] = redirecionar('/');
   ];
   const grupo = [
     ['holding-pura-mista-patrimonial', 'Estrutura', 'Holding pura, mista ou patrimonial: qual escolher'],
-    ['lucros-e-dividendos-na-holding', 'Tributação', 'Dividendos na holding: o que muda em 2026'],
+    ['lucros-e-dividendos-na-holding', 'Tributação', 'Dividendos na holding: retenção de 10% e imposto mínimo'],
     ['registro-de-marca-no-inpi', 'Marcas', 'Registro de marca no INPI: etapas, prazos e renovação'],
     ['holding-imobiliaria', 'Imóveis', 'Holding imobiliária: como funciona e como é tributada'],
     ['holding-patrimonial-imoveis', 'Imóveis', 'Holding patrimonial para imóveis'],
@@ -428,6 +442,17 @@ paginas['imoveis/index.html'] = redirecionar('/');
         ${htmlFontes(pilar.fontes)}
       </div>
     </section>
+    <section class="secao">
+      <div class="container">
+        <div class="chamada">
+          <div>
+            <h2>Aluguel na pessoa física ou na holding?</h2>
+            <p>Simule grátis, com as regras de 2027, e veja a partir de quanto a empresa compensa.</p>
+          </div>
+          <a class="botao botao-primario" href="/simulador-holding/">Abrir o simulador</a>
+        </div>
+      </div>
+    </section>
     <section class="secao secao-alt" aria-labelledby="guia-titulo">
       <div class="container">
         <div class="secao-cabeca">
@@ -456,6 +481,30 @@ paginas['imoveis/index.html'] = redirecionar('/');
         </div>
       </div>
     </section>`
+  });
+}
+
+// Simulador: aluguel na pessoa física ou na holding
+{
+  const t = trilha([['/', 'Início'], ['/simulador-holding/', 'Simulador']]);
+  const titulo = 'Simulador: aluguel na pessoa física ou na holding (2027)';
+  const descricao = 'Simulador grátis com as regras de 2027: compare o imposto do aluguel na pessoa física e na holding, com CBS, dividendos e custo do contador.';
+  paginas['simulador-holding/index.html'] = pagina({
+    caminho: '/simulador-holding/', titulo, descricao, imagem: 'capa-simulador-holding.jpg',
+    jsonld: [t.ld, {
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: titulo, description: descricao, url: SITE + '/simulador-holding/',
+      applicationCategory: 'FinanceApplication', operatingSystem: 'Qualquer navegador', inLanguage: 'pt-BR', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, dateModified: simulador.REVISADO,
+      image: SITE + '/assets/img/capa-simulador-holding.jpg', publisher: { '@id': SITE + '/#organizacao' }
+    }, ldFaq(simulador.faq)],
+    conteudo: `
+    <section class="cabecalho-pagina">
+      <div class="container">
+        ${t.html}
+        <h1>Aluguel na pessoa física ou na holding: simulador 2027</h1>
+        <p>Digite o valor do aluguel e veja, na hora, quanto custa receber no CPF e na empresa.</p>
+      </div>
+    </section>` + simulador.corpo(hash('assets/js/simulador.js')).replace('@@FAQ@@', () => htmlFaq(simulador.faq)).replace('@@FONTES@@', () => htmlFontes(simulador.fontes))
   });
 }
 
@@ -550,7 +599,7 @@ paginas['imoveis/index.html'] = redirecionar('/');
   paginas['blog/index.html'] = pagina({
     caminho: '/blog/',
     titulo: 'Blog: holding empresarial, marcas e patrimônio',
-    descricao: 'Guias sobre holding empresarial: tipos de holding, governança, registro de marcas no INPI, dividendos em 2026 e holding patrimonial.',
+    descricao: 'Guias sobre holding empresarial: tipos de holding, governança, registro de marcas no INPI, dividendos e holding patrimonial.',
     jsonld: [t.ld, {
       '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog 1972corp', url: SITE + '/blog/', inLanguage: 'pt-BR',
       publisher: { '@id': SITE + '/#organizacao' },
@@ -561,7 +610,7 @@ paginas['imoveis/index.html'] = redirecionar('/');
       <div class="container">
         ${t.html}
         <h1>Blog</h1>
-        <p>Conteúdo prático sobre locação, imóveis comerciais e organização do patrimônio imobiliário.</p>
+        <p>Conteúdo prático sobre holding, tributação, marcas e patrimônio imobiliário. Para fazer contas, use o <a href="/simulador-holding/">simulador de aluguel na pessoa física ou na holding</a>.</p>
       </div>
     </section>
     <section class="secao">
@@ -731,13 +780,15 @@ for (const [arq, html] of Object.entries(paginas)) {
   fs.writeFileSync(destino, html);
 }
 
+// Datas fixas: mudar só quando o texto da página mudar (o Google ignora lastmod que muda sem motivo)
 const urls = [
-  ['/', '1.0'], ['/holding-empresarial/', '0.9'], ['/blog/', '0.8'], ['/sobre/', '0.6'], ['/contato/', '0.6'], ['/privacidade/', '0.2'],
+  ['/', '1.0', '2026-12-29'], ['/holding-empresarial/', '0.9', '2026-12-29'], ['/simulador-holding/', '0.9', simulador.REVISADO], ['/blog/', '0.8', '2026-12-29'],
+  ['/sobre/', '0.6', '2026-11-26'], ['/contato/', '0.6', '2026-11-26'], ['/privacidade/', '0.2', '2026-12-22'],
   ...ordenadas.map(m => [`/blog/${m.slug}/`, '0.7', m.revisado || m.data])
 ];
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map(([u, p, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d || HOJE}</lastmod><priority>${p}</priority></url>`).join('\n') +
+  urls.map(([u, p, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod><priority>${p}</priority></url>`).join('\n') +
   `\n</urlset>\n`);
 fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /gerador/\nDisallow: /area/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
