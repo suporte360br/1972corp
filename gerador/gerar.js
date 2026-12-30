@@ -790,6 +790,13 @@ fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(([u, p, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod><priority>${p}</priority></url>`).join('\n') +
   `\n</urlset>\n`);
+// Temporário: endereços velhos que o Google ainda guarda. Serve só para ele voltar, ver o noindex, o redirecionamento
+// ou o 410 e tirar do índice. Apagar (e retirar do Search Console) quando saírem; conferir em 18/01/2027.
+const antigas = ['/imoveis/', ...removidas.map(s => `/blog/${s}/`), ...Object.keys(unidas).map(s => `/blog/${s}/`),
+  '/?u=l6a3n9g4d8a0k18275', '/?u=b4r6i3l0l5532', '/?costs/546449770'];
+fs.writeFileSync(path.join(RAIZ, 'sitemap-antigas.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  antigas.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>2026-12-30</lastmod></url>`).join('\n') + `\n</urlset>\n`);
 fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /gerador/\nDisallow: /area/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`${Object.keys(paginas).length} páginas geradas (css v=${V_CSS}, js v=${V_JS}).`);
