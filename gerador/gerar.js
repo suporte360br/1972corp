@@ -202,7 +202,7 @@ function foto(base, alt, w, h, { larguras = [600, 1200], sizes = '(max-width: 76
 
 // Capas geradas para matérias sem foto: capa-<slug>-600.webp, capa-<slug>.webp (1200) e capa-<slug>.jpg (1200x630)
 function capaGerada(m, sizes) {
-  return `<picture><source type="image/webp" srcset="/assets/img/capa-${m.slug}-600.webp 600w, /assets/img/capa-${m.slug}.webp 1200w" sizes="${sizes || '(max-width: 760px) 100vw, 400px'}"><img src="/assets/img/capa-${m.slug}.jpg" alt="" width="1200" height="800" loading="lazy"></picture>`;
+  return `<picture><source type="image/webp" srcset="/assets/img/capa-${m.slug}-600.webp 600w, /assets/img/capa-${m.slug}.webp 1200w" sizes="${sizes || '(max-width: 760px) 100vw, 400px'}"><img src="/assets/img/capa-${m.slug}.jpg" alt="${esc('Capa da matéria: ' + (m.tituloCurto || m.titulo))}" width="1200" height="800" loading="lazy"></picture>`;
 }
 
 function cartaoMateria(m) {
@@ -259,7 +259,7 @@ paginas['index.html'] = pagina({
   }],
   conteudo: `
     <section class="hero">
-      ${foto('hero', '', 1600, 900, { larguras: [800, 1600], sizes: '100vw', attrs: 'fetchpriority="high"' })}
+      ${foto('hero', 'Casa moderna com fachada de vidro, varanda e jardim iluminados ao anoitecer', 1600, 900, { larguras: [800, 1600], sizes: '100vw', attrs: 'fetchpriority="high"' })}
       <div class="container">
         <span class="sobretitulo">Holding empresarial</span>
         <h1>Participações, patrimônio e governança sob uma gestão única</h1>
@@ -812,6 +812,6 @@ const antigas = ['/imoveis/', ...removidas.map(s => `/blog/${s}/`), ...Object.ke
 fs.writeFileSync(path.join(RAIZ, 'sitemap-antigas.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   antigas.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>2026-12-30</lastmod></url>`).join('\n') + `\n</urlset>\n`);
-fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /gerador/\nDisallow: /area/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /gerador/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`${Object.keys(paginas).length} páginas geradas (css v=${V_CSS}, js v=${V_JS}).`);
