@@ -743,22 +743,37 @@ paginas['area/index.html'] = pagina({
     <script src="/assets/js/area.js?v=${hash('assets/js/area.js')}" defer></script>`
 });
 
-// 404
+// 404: servida pelo GitHub Pages para qualquer endereço que não existe
 paginas['404.html'] = pagina({
   caminho: '/404.html',
   titulo: 'Página não encontrada',
   descricao: 'A página que você procurou não existe ou mudou de endereço.',
   semIndex: true,
   conteudo: `
-    <section class="secao">
-      <div class="container larg-640 centro-texto">
-        <h1>Página não encontrada</h1>
-        <p>O endereço pode ter mudado. Que tal começar por aqui?</p>
+    <section class="erro404">
+      <div class="container">
+        <p class="numero" aria-hidden="true">4<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M12 46 50 14l38 32"/><path d="M22 40v46h56V40"/><path d="M41 86V60h18v26"/></svg>4</p>
+        <h1>Este endereço está vago</h1>
+        <p>A página não existe ou mudou de lugar. Confira se o endereço foi digitado certo ou siga por um dos caminhos abaixo.</p>
         <p class="acoes-centro">
-          <a class="botao botao-primario" href="/">Página inicial</a>
-          <a class="botao botao-contorno" href="/sobre/">Sobre a 1972corp</a>
-          <a class="botao botao-contorno" href="/blog/">Blog</a>
+          <a class="botao botao-primario" href="/">Ir para a página inicial</a>
+          <a class="botao botao-claro" href="/contato/">Falar com a gente</a>
         </p>
+      </div>
+    </section>
+    <section class="secao" aria-labelledby="caminhos-titulo">
+      <div class="container">
+        <div class="secao-cabeca"><h2 id="caminhos-titulo">Siga por aqui</h2></div>
+        <div class="grade grade-3">
+          ${[
+            ['/simulador-holding/', 'Simulador', 'Aluguel na pessoa física ou na holding?', 'Compare o imposto com as regras de 2027.'],
+            ['/holding-empresarial/', 'Guia', 'Holding empresarial', 'O que é, quando vale a pena e quanto custa.'],
+            ['/blog/holding-imobiliaria/', 'Imóveis', 'Holding imobiliária', 'Como funciona e como é tributada.'],
+            ['/blog/lucros-e-dividendos-na-holding/', 'Tributação', 'Dividendos na holding', 'Quando há retenção de 10% e como planejar.'],
+            ['/blog/', 'Blog', 'Todas as matérias', 'Holding, marcas, impostos e patrimônio.'],
+            ['/sobre/', 'Empresa', 'Sobre a 1972corp', 'Quem somos e no que acreditamos.'],
+          ].map(([u, tag, tit, txt]) => '<a class="cartao sem-sublinhado" href="' + u + '"><div class="corpo"><span class="tag">' + tag + '</span><h3>' + tit + '</h3><p>' + txt + '</p></div></a>').join('\n          ')}
+        </div>
       </div>
     </section>`
 });

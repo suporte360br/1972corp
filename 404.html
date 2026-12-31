@@ -34,7 +34,7 @@
   <link rel="manifest" href="/site.webmanifest?v=3">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=7992285b">
+  <link rel="stylesheet" href="/assets/css/style.css?v=f48d6bbb">
   
 </head>
 <body>
@@ -63,15 +63,28 @@
 
   <main id="conteudo">
 
-    <section class="secao">
-      <div class="container larg-640 centro-texto">
-        <h1>Página não encontrada</h1>
-        <p>O endereço pode ter mudado. Que tal começar por aqui?</p>
+    <section class="erro404">
+      <div class="container">
+        <p class="numero" aria-hidden="true">4<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M12 46 50 14l38 32"/><path d="M22 40v46h56V40"/><path d="M41 86V60h18v26"/></svg>4</p>
+        <h1>Este endereço está vago</h1>
+        <p>A página não existe ou mudou de lugar. Confira se o endereço foi digitado certo ou siga por um dos caminhos abaixo.</p>
         <p class="acoes-centro">
-          <a class="botao botao-primario" href="/">Página inicial</a>
-          <a class="botao botao-contorno" href="/sobre/">Sobre a 1972corp</a>
-          <a class="botao botao-contorno" href="/blog/">Blog</a>
+          <a class="botao botao-primario" href="/">Ir para a página inicial</a>
+          <a class="botao botao-claro" href="/contato/">Falar com a gente</a>
         </p>
+      </div>
+    </section>
+    <section class="secao" aria-labelledby="caminhos-titulo">
+      <div class="container">
+        <div class="secao-cabeca"><h2 id="caminhos-titulo">Siga por aqui</h2></div>
+        <div class="grade grade-3">
+          <a class="cartao sem-sublinhado" href="/simulador-holding/"><div class="corpo"><span class="tag">Simulador</span><h3>Aluguel na pessoa física ou na holding?</h3><p>Compare o imposto com as regras de 2027.</p></div></a>
+          <a class="cartao sem-sublinhado" href="/holding-empresarial/"><div class="corpo"><span class="tag">Guia</span><h3>Holding empresarial</h3><p>O que é, quando vale a pena e quanto custa.</p></div></a>
+          <a class="cartao sem-sublinhado" href="/blog/holding-imobiliaria/"><div class="corpo"><span class="tag">Imóveis</span><h3>Holding imobiliária</h3><p>Como funciona e como é tributada.</p></div></a>
+          <a class="cartao sem-sublinhado" href="/blog/lucros-e-dividendos-na-holding/"><div class="corpo"><span class="tag">Tributação</span><h3>Dividendos na holding</h3><p>Quando há retenção de 10% e como planejar.</p></div></a>
+          <a class="cartao sem-sublinhado" href="/blog/"><div class="corpo"><span class="tag">Blog</span><h3>Todas as matérias</h3><p>Holding, marcas, impostos e patrimônio.</p></div></a>
+          <a class="cartao sem-sublinhado" href="/sobre/"><div class="corpo"><span class="tag">Empresa</span><h3>Sobre a 1972corp</h3><p>Quem somos e no que acreditamos.</p></div></a>
+        </div>
       </div>
     </section>
   </main>
